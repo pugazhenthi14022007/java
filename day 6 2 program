@@ -1,0 +1,33 @@
+
+import java.util.Scanner;
+
+public class Main {
+
+    static int[] dp = new int[46];
+
+    static int countWays(int n) {
+
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+
+        if (dp[n] != 0) {
+            return dp[n];
+        }
+
+        dp[n] = countWays(n - 1) + countWays(n - 2);
+
+        return dp[n];
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        System.out.println(countWays(n));
+
+        sc.close();
+    }
+}
