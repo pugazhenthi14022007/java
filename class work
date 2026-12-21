@@ -1,0 +1,718 @@
+import java.util.*;
+class main{
+    public staic void main(String arg[])
+    {
+        Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+        for(int )
+        int sum=0,num=i;{
+            int temp =num;
+            int digitsum =0;
+            while(temp > 0 ){
+                int digit = temp 5 10;
+                digitssum += digit;
+                temp /= 10;
+            }
+            if (max<sum){
+                max=sum;
+                win=i;
+            }
+        }
+        system.out.println("max :"+max);
+        system.out.println(win);
+    }
+}
+        
+    }
+}
+
+
+
+
+
+import java.util.*;
+class main{
+    public static void main(String arg[])
+    {
+        Scanner sc=new Scanner(System.in);
+       long n=sc.nextLong();
+        int count = 0;
+        while (n > 9){
+             long sum = 0;
+            while(n > 0){
+                long digits =n % 10;
+                sum += digits;
+                n /= 10 ;
+            }
+            n = sum;
+            count++;
+        }
+        System.out.println("final value: " + n);
+        System.out.println("transformation: " + count);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+import java.util.*;
+class main{
+    public static void main(String arg[])
+    {
+        Scanner sc=new Scanner(System.in);
+        long n=sc.nextInt();
+        int temp =n,sum=0;
+        while(temp>0){
+            intdigit=temp%10;
+            sum+=digit;
+            temp/=10;
+        }
+        System.out.println("digital total:" + sum);
+        if(sum !=0 && n % sum == 0){
+            System.out.println("accepted");
+        }else{
+            System.outt.println("rejected");
+        }
+        sc.close();
+        
+    }
+}
+
+
+
+
+
+
+
+
+import java.util.*;
+class Sample
+{
+static int reverse(int n)
+{
+int rev=0;
+while(n!=0)
+{
+rev=rev*10+(n%10);
+n=n/10;
+}
+return rev;
+}
+static void check_adam(int n)
+{
+int sq=n*n;
+int r=reverse(n);
+int sqr=r*r;
+int r1=reverse(sqr);
+if(r1==sq)
+System.out.println("Adam number");
+else
+System.out.println("not Adam");
+}
+static void prime()
+{
+Scanner sc=new Scanner(System.in);
+int p=sc.nextInt();
+int c=0;
+for(int i=2;i<=Math.sqrt(p);i++)
+{
+if(p%i==0)
+{
+c++;
+break;
+}
+}
+if(c==0)
+System.out.println("Prime");
+else
+System.out.println("Not Prime");
+}
+static String check_happy()
+{
+Scanner sc=new Scanner(System.in);
+int h=sc.nextInt();
+while(h>9)
+{
+int sum=0;
+while(h>0)
+{
+sum=sum+(h%10)*(h%10);
+h=h/10;
+}
+h=sum;
+}
+if(h==1 || h==7)
+return "Happy number";
+else
+return "Not Happy";
+}
+
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+    int ch=0;
+    do{
+System.out.println("1.Adam's Number");
+System.out.println("2.Reverse Number");
+System.out.println("3.Prime number");
+System.out.println("4.Happy number");
+        System.out.println("5.Exit");
+ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+int num=sc.nextInt();
+check_adam(num);
+break;
+case 2:
+int rnum=sc.nextInt();
+System.out.println(reverse(rnum));
+break;
+case 3:
+prime();
+break;
+case 4:
+System.out.println(check_happy());
+break;
+default:
+System.out.println("Enter correct choice");
+}
+    }while(ch!=5);
+}
+}
+
+
+
+
+
+
+import java.util.*;
+public class locker{
+    static int locker(int r,int n){
+        if(n==0){
+            if(r!=0){
+                return r;
+            }
+        }
+        return locker(r*10+(n%10),n/10);
+    }
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int rev=0;
+        System.out.println(locker(rev,num));
+    }
+}
+
+
+
+
+import java.util.*;
+    class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        int sum=0;
+        for(int i=0;i<n;i++)
+         arr[i]=sc.nextInt();
+        if(arr[i]%10==5)
+        {
+            sum+=arr[i];
+        }
+        System.out.println("sum:"+sum);
+        sc.close();
+    }
+}
+
+import java.util.*;
+public class Main{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for (int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+         }
+         int min = arr[0];
+         int max = arr[n-1];
+         for(int i = 0 ; i<n ; i++){
+            if(arr[i]<min){
+              min = arr[i];
+            }else if(arr[i]>max){
+              max = arr[i];
+            }
+            else{
+             break;
+            }
+          }
+          System.out.println("Min = "+min);
+          System.out.println("Max = "+max);
+    }
+}
+
+
+
+import java.util.*;
+class Main{
+  public static void main (String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int n = sc.nextInt();
+    int arr[]= new int[n];
+    for(int i = 0 ; i<n;i++){
+      arr[i]=sc.nextInt();
+    }
+    int min = arr[0];
+    int max = arr[0];
+    int secondmax=arr[0];
+    for(int i = 0;i<n;i++){
+      if(arr[i]<min){
+        min=arr[i];
+      }else if(arr[i]>max){
+        secondmax=max;
+        max=arr[i];
+      } else if(arr[i]>secondmax && arr[i]!=max){
+          secondmax = arr[i];
+      }
+    }
+    System.out.println("Min : "+min);
+    System.out.println("Max : "+max);
+    System.out.println("Second Max : "+secondmax);
+  }
+}
+
+
+
+
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter the number of bars (size of array): ");
+        int n = sc.nextInt();
+        int[] height = new int[n];
+        System.out.println("Enter the heights of the bars:");
+        for (int i = 0; i < n; i++) {
+            height[i] = sc.nextInt();
+        }
+        Solution sol = new Solution();
+        int totalWater = sol.trap(height);
+        System.out.println("Total trapped water: " + totalWater);
+        sc.close();
+    }
+}
+class Solution {
+    public int trap(int[] height) {
+        int left = 0;
+        int right = height.length - 1;
+        int leftMax = 0;
+        int rightMax = 0;
+        int water = 0; 
+        while (left < right) {
+            if (height[left] < height[right]) {
+                if (height[left] >= leftMax) {
+                    leftMax = height[left];
+                } else {
+                    water += leftMax - height[left];
+                }
+                left++;
+            } else {
+                if (height[right] >= rightMax) {
+                    rightMax = height[right];
+                } else {
+                    water += rightMax - height[right];
+                }
+                right--;
+            }
+        }
+        return water;
+    }
+}
+
+
+
+
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter array size:");
+        int n = sc.nextInt();
+        int[] a = new int[n];
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+        }
+        int index = 0;
+        for (int i = 0; i < n; i++) {
+            if (a[i] != 0) {
+                a[index++] = a[i];
+            }
+        }
+        while (index < n) {
+            a[index++] = 0;
+        }
+        System.out.println("Array after moving zeros to end:");
+        System.out.println(Arrays.toString(a));
+        sc.close();
+    }
+}
+
+
+
+
+
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int a = sc.nextInt();
+      int arr[]=new int[a];
+      long totalsum = (long)a*(a+1)/2;
+      long receivedsum = 0;
+      for(int i = 0;i<a-1;i++){
+        receivedsum+=sc.nextInt();
+      }
+      System.out.println(totalsum-receivedsum);
+    }
+  }
+
+
+
+
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int max = arr[0];
+        for (int i = 1; i < n; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+
+        int[] freq = new int[max + 1];
+        for (int i = 0; i < n; i++) {
+            freq[arr[i]]++;
+        }
+
+        int fm = 0, mc = 0, ans = -1;
+        for (int i = 0; i <= max; i++) {
+            if (freq[i] > fm) {
+                fm = freq[i];
+                mc = 1;    
+                ans = i;   
+            } else if (freq[i] == fm && fm > 0) {
+                mc++;
+            }
+        }
+
+        if (mc > 1) {
+            System.out.println("No majority");
+        } else {
+            System.out.println(ans);
+        }
+    }
+}
+
+
+
+
+import java.util.*;
+public class Main{
+  public static void main (String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int n = sc.nextInt();
+    int arr[][]=new int[n][n];
+    for(int i = 0 ; i<n;i++){
+      for(int j = 0 ; j<n;j++){
+        arr[i][j]=sc.nextInt();
+      }
+    }
+    int ls=0,us=0;
+    for(int i = 0;i<n;i++){
+      for(int j=0;j<n;j++){
+        if(i<j){
+          us=us+arr[i][j];
+        }
+        else if(i>j){
+          ls=ls+arr[i][j];
+        }
+      }
+    }
+    System.out.println("Lower : "+ls);
+    System.out.println("Upper : "+us);
+  }
+}
+
+
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int[][] arr = new int[a][b];
+        for (int i=0;i<a;i++) {
+        for (int j=0;j<b;j++) {
+        arr[i][j] = sc.nextInt();
+            }
+        }
+        for (int j=0;j<b;j++) {
+        for (int i=0;i<a;i++) {
+        System.out.print(arr[i][j]+" ");
+            }
+            System.out.println();
+        }
+        sc.close();
+    }
+}
+
+
+
+
+
+import java.util.*;
+public class Main {
+    public static void island(int arr[][], int i, int j,int n, int m){
+      if(i<0 || j<0 || i>=n || j>=m || arr[i][j]==0)
+      return ;
+        arr[i][j]=0;
+        island(arr,i-1,j, n, m);
+        island(arr,i+1,j, n, m);
+        island(arr,i,j-1, n, m);
+        island(arr,i,j+1, n, m);
+      }
+    
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+      int res=0;
+        for(int i=0;i<n;i++){
+          for(int j=0;j<m;j++){
+            arr[i][j]=sc.nextInt();
+          }
+        }
+        for(int i=0;i<n;i++){
+          for(int j=0;j<m;j++){
+           if(arr[i][j]==1)
+           island(arr,i,j,n,m);
+            res++;
+          }
+        }
+    }
+}
+
+
+
+
+
+
+import java.util.*;
+class Rotten
+{
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n=sc.nextInt();
+int m=sc.nextInt();
+int arr[][]=new int[n][m];
+int fresh=0,min=0;
+for(int i=0;i<n;i++){
+  for(int j=0;j<m;j++){
+      arr[i][j]=sc.nextInt();
+      if(arr[i][j]==1)
+	fresh++;
+  }
+}
+if(fresh==0)
+System.out.println(min);
+else
+{
+   boolean rotten=true;
+   while(rotten)
+   {
+	rotten=false;
+	for(int i=0;i<n;i++)
+	{
+	  for(int j=0;j<m;j++)
+	   {
+	     if(arr[i][j]==2)
+	     {
+		if(i<n-1 && arr[i+1][j]==1)
+		{
+		  arr[i+1][j]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(i>0 && arr[i-1][j]==1)
+		{
+		  arr[i-1][j]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(j<m-1 && arr[i][j+1]==1)
+		{
+		  arr[i][j+1]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(j>0 && arr[i][j-1]==1)
+		{
+		  arr[i][j-1]=3;
+		  fresh--;
+		  rotten=true;
+		}
+	    }
+	}
+	}
+	for(int i=0;i<n;i++)
+	{
+	  for(int j=0;j<m;j++)
+	   {
+		if(arr[i][j]==3)
+			arr[i][j]=2;
+	   }
+	}
+	if(rotten)
+	   min++;
+    }
+    if(fresh==0)
+	System.out.println(min);
+    else
+	System.out.println("-1");
+  }
+}
+}
+
+
+
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int d = sc.nextInt();
+        int arr[] = new int[n];
+        int minc = 0;
+        int maxc = 0;
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+            minc = Math.max(minc, arr[i]);
+            maxc += arr[i];
+        }
+        while (minc <= maxc) {
+            int mid = minc + (maxc - minc) / 2;
+            int load = 0;
+            int days = 1;
+            for (int c : arr) {
+                if (load + c > mid) {
+                    days++;
+                    load = 0;
+                }
+                load += c;
+            }
+
+            if (days <= d) {
+                maxc = mid - 1;
+            } else {
+                minc = mid + 1;
+            }
+        }
+        System.out.println(minc);
+        sc.close();
+    }
+}
+
+
+
+
+import java.util.*;
+public class main {
+    public static void main(String arg[]) {
+        Scanner sc=new Scanner(System.in);
+        String s=sc.next();
+        int i=0,j=0,len=s.length();
+        String res = "", temp = "";
+        while (j<len) {
+            char ch = s.charAt(j);
+            if (ch >='0' && ch <='9') {
+                int lt=temp.length();
+                if (lt==0) {
+                    temp=s.substring(i, j);
+                } else {
+                    int n = 0;
+                    while (j<len && s.charAt(j) >= '0'
+                            && s.charAt(j) <= '9') {
+                        n =n*10+(s.charAt(j)-'0');
+                        j++;
+                    }
+                    while(n>0) {
+                        res=res+temp;
+                        n--;
+                    }
+                    i=j;
+                    temp="";
+                    continue;
+                }
+            } else {
+                j++;
+            }
+        }
+        System.out.println(res);
+    }
+}
+
+
+
+
+
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String a=sc.nextLine().toLowerCase();
+        int freq[]=new int[26];
+        for(int i=0;i<a.length();i++) {
+         if(a.charAt(i)==' ')
+        continue;
+        else
+        freq[a.charAt(i)-'a']++;
+        }
+        for(int i=0;i<26;i++) {
+        if(freq[i] == 0) {
+        System.out.println("not pangram");
+         return;
+            }
+        }
+        System.out.println("pangram");
+        sc.close();
+    }
+}
+
+
