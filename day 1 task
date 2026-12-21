@@ -1,0 +1,72 @@
+import java.util.Scanner;
+public class Day01Programs {
+    static int countLamps(int n) {
+        if (n == 0)
+            return 0;
+        return n + countLamps(n - 1);
+    }
+    static boolean isArmstrong(int num) {
+        int temp = num;
+        int count = 0;
+        int sum = 0;
+        int n = num;
+        while (n != 0) {
+            count++;
+            n /= 10;
+        }
+        n = num;
+        while (n != 0) {
+            int digit = n % 10;
+            sum += (int) Math.pow(digit, count);
+            n /= 10;
+        }
+        return temp == sum;
+    }
+    static long countArrangements(int n) {
+        if (n == 0 || n == 1)
+            return 1;
+        return n * countArrangements(n - 1);
+    }
+    static int reverse(int n, int rev) {
+        if (n == 0)
+            return rev;
+        int rem = n % 10;
+        rev = rev * 10 + rem;
+        return reverse(n / 10, rev);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("===== DAY 01 JAVA PROGRAMS =====");
+        System.out.println("1. Ancient Temple Staircase");
+        System.out.println("2. Armstrong Number");
+        System.out.println("3. Auditorium Arrangement");
+        System.out.println("4. Palindrome Number");
+        System.out.print("Enter your choice: ");
+        int choice = sc.nextInt();
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+       switch (choice) {
+            case 1:
+                System.out.println(countLamps(n));
+                break;
+            case 2:
+                if (isArmstrong(n))
+                    System.out.println("Armstrong Number");
+                else
+                    System.out.println("Not Armstrong Number");
+                break;
+            case 3:
+                System.out.println(countArrangements(n));
+                break;
+            case 4:
+                if (n == reverse(n, 0))
+                    System.out.println("Palindrome Number");
+                else
+                    System.out.println("Not a Palindrome Number");
+                break;
+           default:
+                System.out.println("Invalid Choice");
+        }
+        sc.close();
+    }
+}
