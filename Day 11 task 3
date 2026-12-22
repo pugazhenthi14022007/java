@@ -1,0 +1,46 @@
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int max = Integer.MIN_VALUE;
+        int count = 0;
+
+        int[] result = new int[n];
+
+        // Traverse from right to left
+        for (int i = n - 1; i >= 0; i--) {
+
+            if (arr[i] > max) {
+                result[count] = arr[i];
+                count++;
+                max = arr[i];
+            }
+        }
+
+        // Print in original order
+        for (int i = count - 1; i >= 0; i--) {
+            System.out.print(result[i]);
+
+            if (i > 0) {
+                System.out.print(" ");
+            }
+        }
+
+        System.out.println();
+        System.out.println(count);
+
+        sc.close();
+    }
+}
