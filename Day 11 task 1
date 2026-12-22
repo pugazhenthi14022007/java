@@ -1,0 +1,40 @@
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int count30 = 0;
+        int count50 = 0;
+        int count100 = 0;
+
+        int totalRevenue = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            int hours = sc.nextInt();
+
+            if (hours <= 2) {
+                count30++;
+                totalRevenue += 30;
+            }
+            else if (hours <= 5) {
+                count50++;
+                totalRevenue += 50;
+            }
+            else {
+                count100++;
+                totalRevenue += 100;
+            }
+        }
+
+        System.out.println(count30 + " " + count50 + " " + count100);
+        System.out.println(totalRevenue);
+
+        sc.close();
+    }
+}
