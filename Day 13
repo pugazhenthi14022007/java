@@ -1,0 +1,208 @@
+import java.util.*;
+class DigitalWallet {
+    private int walletId;
+    private String ownerName;
+    private long balance;
+    private static int successfulTransactions = 0;
+    private static int failedTransactions = 0;
+
+    DigitalWallet(int walletId, String ownerName, long balance) {
+        this.walletId = walletId;
+        this.ownerName = ownerName;
+        this.balance = balance;
+    }
+
+    public int getWalletId() {
+        return walletId;
+    }
+
+    public String getOwnerName() {
+        return ownerName;
+    }
+
+    public long getBalance() {
+        return balance;
+    }
+
+    public boolean deposit(long amount) {
+        if (amount <= 0) {
+            failedTransactions++;
+            return false;
+        }
+        balance += amount;
+        successfulTransactions++;
+        return true;
+    }
+
+    public boolean withdraw(long amount) {
+        if (amount <= 0 || amount > balance) {
+            failedTransactions++;
+            return false;
+        }
+        balance -= amount;
+        successfulTransactions++;
+        return true;
+    }
+
+    public boolean transfer(DigitalWallet receiver, long amount) {
+        if (receiver == null || receiver == this ||
+            amount <= 0 || amount > balance) {
+            failedTransactions++;
+            return false;
+        }
+        balance -= amount;
+        receiver.balance += amount;
+        successfulTransactions++;
+        return true;
+    }
+
+    public void displayWallet() {
+        System.out.println(walletId + " " + ownerName + " " + balance);
+    }
+
+    public static void displayTransactionSummary() {
+        System.out.println(successfulTransactions + " " + failedTransactions);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int q = sc.nextInt();
+
+        HashMap<Integer, DigitalWallet> map = new HashMap<>();
+        DigitalWallet[] wallets = new DigitalWallet[n];
+
+        for (int i = 0; i < n; i++) {
+            int id = sc.nextInt();
+            String name = sc.next();
+            long balance = sc.nextLong();
+
+            DigitalWallet wallet = new DigitalWallet(id, name, balance);
+            wallets[i] = wallet;
+            map.put(id, wallet);
+        }
+
+        for (int i = 0; i < q; i++) {
+            String type = sc.next();
+            int id = sc.nextInt();
+            DigitalWallet wallet = map.get(id);
+            boolean result = false;
+
+            if (type.equals("D")) {
+                result = wallet.deposit(sc.nextLong());
+            } else if (type.equals("W")) {
+                result = wallet.withdraw(sc.nextLong());
+            } else if (type.equals("T")) {
+                int receiverId = sc.nextInt();
+                long amount = sc.nextLong();
+                result = wallet.transfer(map.get(receiverId), amount);
+            }
+
+            System.out.println(result ? "Success" : "Failed");
+        }
+
+        for (DigitalWallet wallet : wallets) {
+            wallet.displayWallet();
+        }
+
+        DigitalWallet.displayTransactionSummary();
+        sc.close();
+    }
+}
+task 2
+
+
+import java.util.Scanner;
+
+class HotelRoom {
+    protected int nights;
+
+    HotelRoom(int nights) {
+        this.nights = nights;
+    }
+
+    double calculateRoomCharge() {
+        return 0;
+    }
+
+    double calculateDiscount() {
+        return 0;
+    }
+
+    double calculateFinalAmount() {
+        return calculateRoomCharge() - calculateDiscount();
+    }
+}
+
+class StandardRoom extends HotelRoom {
+    StandardRoom(int nights) {
+        super(nights);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 1500.0;
+    }
+
+    @Override
+    double calculateDiscount() {
+        return nights >= 5 ? calculateRoomCharge() * 0.10 : 0;
+    }
+}
+
+class DeluxeRoom extends HotelRoom {
+    DeluxeRoom(int nights) {
+        super(nights);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 2500.0;
+    }
+
+    @Override
+    double calculateDiscount() {
+        return nights >= 4 ? calculateRoomCharge() * 0.15 : 0;
+    }
+}
+
+class LuxurySuite extends HotelRoom {
+    LuxurySuite(int nights) {
+        super(nights);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 5000.0;
+    }
+
+    @Override
+    double calculateDiscount() {
+        return nights >= 3 ? calculateRoomCharge() * 0.20 : 0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int category = sc.nextInt();
+        int nights = sc.nextInt();
+
+        HotelRoom room;
+
+        if (category == 1) {
+            room = new StandardRoom(nights);
+        } else if (category == 2) {
+            room = new DeluxeRoom(nights);
+        } else {
+            room = new LuxurySuite(nights);
+        }
+
+        System.out.printf("%.2f%n", room.calculateRoomCharge());
+        System.out.printf("%.2f%n", room.calculateDiscount());
+        System.out.printf("%.2f%n", room.calculateFinalAmount());
+        sc.close();
+    }
+}
