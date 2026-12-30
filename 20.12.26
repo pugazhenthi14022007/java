@@ -1,0 +1,132 @@
+The Warehouse Weight Inspection
+Concepts: Array recursion and conditional statements.
+Problem Statement
+A logistics company stores packages of different weights inside a warehouse. Before loading the packages into a delivery vehicle, the company must identify the packages that exceed the vehicle's permitted individual package weight.
+The inspection system examines packages one at a time and moves to the next package after completing each inspection. The warehouse manager, Divya, wants to determine both the number of overweight packages and their combined weight.
+Write a Java program to perform the inspection using recursion.
+Input Format
+The first line contains an integer N representing the number of packages.
+The second line contains N space-separated integers representing package weights.
+The third line contains an integer W representing the permitted weight limit.
+Output Format
+The first line contains the number of overweight packages.
+The second line contains their combined weight.
+Sample Input 1
+5
+10 25 30 15 40
+20
+Sample Output 1
+3
+95
+Sample Input 2
+4
+5 10 15 20
+25
+Sample Output 2
+0
+0
+Sample Input 3
+6
+12 18 24 30 36 42
+24
+Sample Output 3
+3
+108
+Constraints
+    • 1 ≤ N ≤ 1000
+    • 1 ≤ Package weight ≤ 10000
+    • 1 ≤ W ≤ 10000
+    • A package is overweight only when its weight is strictly greater than W.
+    • Loops are allowed for reading input but not for processing the array.
+
+Program
+
+import java.util.Scanner;
+public class Main {
+    static int count = 0;
+    static int sum = 0;
+    static void check(int[] arr, int i, int w) {
+        if (i == arr.length) {
+            return;
+        }
+        if (arr[i] > w) {
+            count++;
+            sum += arr[i];
+        }
+        check(arr, i + 1, w);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+        int w = sc.nextInt();
+        check(arr, 0, w);
+        System.out.println(count);
+        System.out.println(sum);
+    }
+}
+Input:
+5
+10 20 30 40 50
+ 20
+
+2.The Digital Storage Compression
+Concepts: StringBuilder, consecutive character counting and run-length encoding.
+Problem Statement
+A digital storage company develops a lightweight compression mechanism under the supervision of engineers Christopher and Vaishnavi.
+The company discovers that many stored messages contain long sequences of identical consecutive characters. Instead of storing every repeated character separately, the engineers decide to represent each uninterrupted sequence using its character followed by the number of times it occurs.
+Characters appearing only once in a sequence must also be followed by the number 1.
+Given the original message, generate its compressed representation.
+Input Format
+A single string S containing lowercase English letters.
+Output Format
+Print the compressed representation of the given string.
+Sample Input 1:
+aaabbcccc
+Sample Output 1:
+a3b2c4
+Sample Input 2:
+abcd
+Sample Output 2:
+a1b1c1d1
+Sample Input 3:
+aaaaaa
+Sample Output 3:
+a6
+Constraints
+    • 1 ≤ S.length() ≤ 10⁵
+    • S contains lowercase English letters only.
+    • Only consecutive occurrences must be grouped.
+    • The original order must be preserved.
+    • Expected time complexity: O(N).
+
+Program:
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        StringBuilder result = new StringBuilder();
+        int count = 1;
+        for (int i = 0; i < s.length(); i++) {
+            if (i < s.length() - 1 && s.charAt(i) == s.charAt(i + 1)) {
+                count++;
+            } else {
+                result.append(s.charAt(i));
+                result.append(count);
+                count = 1;
+            }
+        }
+        System.out.println(result);
+    }
+}
+
+Input:
+aaabbcccc
+a3b2c4
+
+
