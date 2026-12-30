@@ -1,0 +1,560 @@
+roblem 1: The International Travel Expense Management System
+Difficulty: Intermediate
+Concepts: Method overloading, different numbers of parameters, return values and conditional statements.
+Problem Statement
+An international travel agency managed by Mr. Christopher provides customized travel packages for individuals, families and corporate organizations.
+The travel expenses vary depending on the services selected by customers. Some customers require only transportation, while others require accommodation and food arrangements.
+The agency charges ₹12 per kilometre for transportation, ₹1500 per day for accommodation and ₹500 per person per day for food.
+Customers whose total travel expenses reach or exceed ₹10000 receive a 10% discount on their entire travel expense.
+The travel coordinator, Ananya, wants to develop a unified expense calculation system that accepts different combinations of travel requirements without maintaining separate method names for each package.
+Given the travel requirements, calculate the original travel expense, discount and final payable amount.
+Class and Method Requirements
+Define a class named TravelExpense.
+Implement the following overloaded methods:
+    • double calculateExpense(int distance) – Calculates transportation expenses.
+    • double calculateExpense(int distance, int days) – Calculates transportation and accommodation expenses.
+    • double calculateExpense(int distance, int days, int persons) – Calculates transportation, accommodation and food expenses.
+Additional methods:
+    • double calculateDiscount(double amount)
+    • double calculateFinalAmount(double amount)
+Input Format
+The first line contains an integer T representing the package type.
+    • T = 1: Transportation only.
+    • T = 2: Transportation and accommodation.
+    • T = 3: Transportation, accommodation and food.
+The second line contains the corresponding parameters.
+Output Format
+The first line contains the original travel expense.
+The second line contains the discount amount.
+The third line contains the final payable amount.
+Display all monetary values rounded to two decimal places.
+Sample Input 1:
+1
+100
+Sample Output 1:
+1200.00
+0.00
+1200.00
+Sample Input 2:
+2
+200 3
+Sample Output 2:
+6900.00
+0.00
+6900.00
+Sample Input 3:
+3
+300 4 2
+Sample Output 3:
+13600.00
+1360.00
+12240.00
+Sample Input 4:
+1
+1000
+Sample Output 4:
+12000.00
+1200.00
+10800.00
+Sample Input 5:
+2
+500 4
+Sample Output 5:
+12000.00
+1200.00
+10800.00
+Sample Input 6:
+3
+250 2 4
+Sample Output 6:
+10000.00
+1000.00
+9000.00
+Constraints
+    • 1 ≤ T ≤ 3
+    • 1 ≤ distance ≤ 10000
+    • 1 ≤ days ≤ 365
+    • 1 ≤ persons ≤ 100
+    • All three expense calculation methods must have the same name.
+    • Discount calculation must be performed using a separate method.
+    • Accommodation charges are calculated per day, not per person.
+    • Expected time complexity: O(1).
+    • Expected auxiliary space complexity: O(1).
+
+
+Program:
+
+import java.util.Scanner;
+
+class TravelExpense {
+
+    double calculateExpense(int distance) {
+        return distance * 12;
+    }
+
+    double calculateExpense(int distance, int days) {
+        return (distance * 12) + (days * 1500);
+    }
+
+    double calculateExpense(int distance, int days, int persons) {
+        return (distance * 12)
+             + (days * 1500)
+             + (days * persons * 500);
+    }
+
+    double calculateDiscount(double amount) {
+        if (amount >= 10000) {
+            return amount * 0.10;
+        }
+        return 0;
+    }
+
+    double calculateFinalAmount(double amount) {
+        return amount - calculateDiscount(amount);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        TravelExpense obj = new TravelExpense();
+
+        int T = sc.nextInt();
+
+        double amount = 0;
+
+        if (T == 1) {
+            int distance = sc.nextInt();
+            amount = obj.calculateExpense(distance);
+        }
+        else if (T == 2) {
+            int distance = sc.nextInt();
+            int days = sc.nextInt();
+
+            amount = obj.calculateExpense(distance, days);
+        }
+        else if (T == 3) {
+            int distance = sc.nextInt();
+            int days = sc.nextInt();
+            int persons = sc.nextInt();
+
+            amount = obj.calculateExpense(distance, days, persons);
+        }
+
+        double discount = obj.calculateDiscount(amount);
+        double finalAmount = obj.calculateFinalAmount(amount);
+
+        System.out.printf("%.2f%n", amount);
+        System.out.printf("%.2f%n", discount);
+        System.out.printf("%.2f%n", finalAmount);
+
+        
+    }
+}
+Output:
+3
+300 4 2
+13600.00
+1360.00
+12240.00
+Problem 4: The Intelligent Mobile Network Subscription System
+Difficulty: Intermediate
+Concepts: Default constructor, parameterized constructors, constructor overloading and constructor chaining.
+Problem Statement
+A telecommunications organization managed by Christopher introduces a flexible mobile network subscription system.
+Customers can activate a subscription using a default configuration or customize their monthly data and calling requirements.
+The organization provides the following default subscription:
+Subscription attribute	Default value
+Customer name	Guest
+Monthly data allowance	20 GB
+Monthly calling allowance	100 minutes
+The monthly subscription charge consists of a fixed service charge of ₹99, a data charge of ₹10 per GB and a calling charge of ₹0.50 per minute of allocated calling allowance.
+When customers exceed their allocated data or calling allowance, additional charges are applied.
+Extra data usage costs ₹15 per GB, while extra calling usage costs ₹1 per minute.
+The organization wants every subscription object to be initialized correctly regardless of how much information is provided during registration.
+Class and Method Requirements
+Define a class named MobileSubscription.
+Instance variables:
+    • String customerName
+    • int dataAllowance
+    • int callingAllowance
+Overloaded constructors:
+    • MobileSubscription()
+    • MobileSubscription(String customerName)
+    • MobileSubscription(String customerName, int dataAllowance)
+    • MobileSubscription(String customerName, int dataAllowance, int callingAllowance)
+When an attribute is not provided, its default value must be used.
+Methods:
+    • double calculateSubscriptionCharge()
+    • double calculateExtraCharge(int dataUsed, int minutesUsed)
+    • double calculateFinalBill(int dataUsed, int minutesUsed)
+    • void displaySubscription()
+All constructors must use constructor chaining wherever applicable.
+Input Format
+The first line contains an integer T representing the initialization type.
+    • T = 1: Default subscription.
+    • T = 2: Customer name.
+    • T = 3: Customer name and data allowance.
+    • T = 4: Customer name, data allowance and calling allowance.
+The last line contains two integers representing the actual data usage in GB and calling usage in minutes.
+Output Format
+The first line contains the customer name.
+The second line contains the allocated data and calling allowances.
+The third line contains the subscription charge.
+The fourth line contains the extra usage charge.
+The fifth line contains the final bill amount.
+Display monetary values rounded to two decimal places.
+Sample Input 1:
+1
+15 80
+Sample Output 1:
+Guest
+20 100
+349.00
+0.00
+349.00
+Sample Input 2:
+2
+Arjun
+25 120
+Sample Output 2:
+Arjun
+20 100
+349.00
+95.00
+444.00
+Sample Input 3:
+3
+Sophia 50
+40 90
+Sample Output 3:
+Sophia
+50 100
+649.00
+0.00
+649.00
+Sample Input 4:
+4
+Kavin 30 200
+35 250
+Sample Output 4:
+Kavin
+30 200
+499.00
+125.00
+624.00
+Sample Input 5:
+4
+Jessica 10 50
+0 0
+Sample Output 5:
+Jessica
+10 50
+224.00
+0.00
+224.00
+Sample Input 6:
+3
+Robert 40
+40 150
+Sample Output 6:
+Robert
+40 100
+549.00
+50.00
+599.00
+Constraints
+    • 1 ≤ T ≤ 4
+    • 1 ≤ customerName.length() ≤ 50
+    • 1 ≤ dataAllowance ≤ 1000
+    • 0 ≤ callingAllowance ≤ 10000
+    • 0 ≤ dataUsed ≤ 10000
+    • 0 ≤ minutesUsed ≤ 100000
+    • All four constructors must be implemented.
+    • Use this() for constructor chaining.
+    • Default values must not be repeatedly initialized in every constructor.
+    • Extra usage charges apply only when usage exceeds the allocated allowance.
+    • Expected time complexity: O(1).
+    • Expected auxiliary space complexity: O(1).
+
+
+Program:
+
+import java.util.Scanner;
+
+class MobileSubscription {
+
+    String customerName;
+    int dataAllowance;
+    int callingAllowance;
+    MobileSubscription() {
+        this("Guest", 20, 100);
+    }
+
+    MobileSubscription(String customerName) {
+        this(customerName, 20, 100);
+    }
+    MobileSubscription(String customerName, int dataAllowance) {
+        this(customerName, dataAllowance, 100);
+    }
+
+        MobileSubscription(String customerName, int dataAllowance,
+                       int callingAllowance) {
+
+        this.customerName = customerName;
+        this.dataAllowance = dataAllowance;
+        this.callingAllowance = callingAllowance;
+    }
+
+    double calculateSubscriptionCharge() {
+        return 99 + (dataAllowance * 10)
+                 + (callingAllowance * 0.50);
+    }
+
+    double calculateExtraCharge(int dataUsed, int minutesUsed) {
+
+        int extraData = Math.max(0, dataUsed - dataAllowance);
+        int extraMinutes = Math.max(0, minutesUsed - callingAllowance);
+
+        return (extraData * 15) + extraMinutes;
+    }
+
+    double calculateFinalBill(int dataUsed, int minutesUsed) {
+
+        return calculateSubscriptionCharge()
+             + calculateExtraCharge(dataUsed, minutesUsed);
+    }
+
+    void displaySubscription() {
+        System.out.println(customerName);
+        System.out.println(dataAllowance + " " + callingAllowance);
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int T = sc.nextInt();
+
+        MobileSubscription obj;
+
+        if (T == 1) {
+            obj = new MobileSubscription();
+        }
+        else if (T == 2) {
+            String name = sc.next();
+            obj = new MobileSubscription(name);
+        }
+        else if (T == 3) {
+            String name = sc.next();
+            int data = sc.nextInt();
+
+            obj = new MobileSubscription(name, data);
+        }
+        else {
+            String name = sc.next();
+            int data = sc.nextInt();
+            int calls = sc.nextInt();
+
+            obj = new MobileSubscription(name, data, calls);
+        }
+
+        int dataUsed = sc.nextInt();
+        int minutesUsed = sc.nextInt();
+
+        obj.displaySubscription();
+
+        System.out.printf("%.2f%n",
+                obj.calculateSubscriptionCharge());
+
+        System.out.printf("%.2f%n",
+                obj.calculateExtraCharge(dataUsed, minutesUsed));
+
+        System.out.printf("%.2f%n",
+                obj.calculateFinalBill(dataUsed, minutesUsed));
+
+    }
+}
+Output:
+4
+Nithis 30 200
+35 250
+Nithish
+30 200
+499.00
+125.00
+624.00
+
+Difficulty: Intermediate to Advanced
+Concepts: Constructor overloading, copy constructors, independent objects and instance methods.
+Problem Statement
+A computer manufacturing organization managed by Leonardo provides customized desktop computers to educational institutions and software companies.
+Every computer configuration contains a model name, RAM capacity, storage capacity and graphics card capacity.
+Customers may select a standard computer configuration or customize its hardware components according to their requirements.
+The company also allows customers to create a new computer configuration by duplicating an existing model and upgrading selected components.
+The default configuration contains 8 GB RAM, 256 GB storage and no dedicated graphics memory.
+The manufacturing cost is calculated using the following pricing structure:
+Component	Cost
+Base computer	₹10000
+RAM	₹500 per GB
+Storage	₹20 per GB
+Graphics memory	₹2000 per GB
+Whenever a new computer is created by copying an existing configuration, modifications to the new computer must not affect the original computer.
+Given the initial computer configuration and hardware upgrades, display the original and upgraded computer configurations along with their manufacturing costs.
+Class and Method Requirements
+Define a class named Computer.
+Private instance variables:
+    • String modelName
+    • int ram
+    • int storage
+    • int graphics
+Overloaded constructors:
+    • Computer(String modelName)
+    • Computer(String modelName, int ram, int storage)
+    • Computer(String modelName, int ram, int storage, int graphics)
+    • Computer(Computer other, String newModelName)
+Methods:
+    • void upgradeRAM(int additionalRAM)
+    • void upgradeStorage(int additionalStorage)
+    • void upgradeGraphics(int additionalGraphics)
+    • long calculateCost()
+    • void displayConfiguration()
+The copy constructor must preserve the hardware configuration while assigning a new model name.
+Input Format
+The first line contains an integer T representing the initialization type.
+    • T = 1: Model name.
+    • T = 2: Model name, RAM and storage.
+    • T = 3: Model name, RAM, storage and graphics capacity.
+The next line contains the new model name for the copied computer.
+The last line contains three integers representing additional RAM, additional storage and additional graphics capacity.
+Output Format
+The first line contains the original model name, RAM, storage, graphics capacity and manufacturing cost.
+The second line contains the upgraded model name, RAM, storage, graphics capacity and manufacturing cost.
+The third line contains the difference between the manufacturing costs.
+Sample Input 1:
+1
+BasicPC
+AdvancedPC
+8 256 4
+Sample Output 1:
+BasicPC 8 256 0 19120
+AdvancedPC 16 512 4 36240
+17120
+Sample Input 2:
+2
+OfficePC 16 512
+OfficePlus
+8 512 0
+Sample Output 2:
+OfficePC 16 512 0 28240
+OfficePlus 24 1024 0 42480
+14240
+Sample Input 3:
+3
+GamingPC 16 512 4
+GamingPro
+16 512 4
+Sample Output 3:
+GamingPC 16 512 4 36240
+GamingPro 32 1024 8 62480
+26240
+Sample Input 4:
+1
+StudentPC
+StudentPlus
+0 0 0
+Sample Output 4:
+StudentPC 8 256 0 19120
+StudentPlus 8 256 0 19120
+0
+Sample Input 5:
+3
+DesignPC 32 1024 8
+DesignPro
+0 1024 8
+Sample Output 5:
+DesignPC 32 1024 8 62480
+DesignPro 32 2048 16 98960
+36480
+Sample Input 6:
+2
+MiniPC 4 128
+MiniPlus
+4 128 2
+Sample Output 6:
+MiniPC 4 128 0 14560
+MiniPlus 8 256 2 23120
+8560
+Constraints
+    • 1 ≤ T ≤ 3
+    • 1 ≤ modelName.length() ≤ 50
+    • 1 ≤ ram ≤ 1024
+    • 1 ≤ storage ≤ 100000
+    • 0 ≤ graphics ≤ 128
+    • 0 ≤ additionalRAM ≤ 1024
+    • 0 ≤ additionalStorage ≤ 100000
+    • 0 ≤ additionalGraphics ≤ 128
+    • All four constructors must be implemented.
+    • Use a user-defined copy constructor.
+    • Direct assignment of the original object reference to the new object is not permitted.
+    • Hardware upgrades must affect only the copied object.
+    • Expected time complexity: O(1).
+    • Expected auxiliary space complexity: O(1).
+
+Program:
+
+import java.util.Scanner;
+
+class Employee {
+
+    String name;
+    int basicSalary;
+
+    void setDetails(String n, int salary) {
+        name = n;
+        basicSalary = salary;
+    }
+
+    int calculateBonus() {
+        return basicSalary * 10 / 100;
+    }
+
+    int calculateTotalSalary() {
+        return basicSalary + calculateBonus();
+    }
+
+    void display() {
+        System.out.println("Name: " + name);
+        System.out.println("Basic Salary: " + basicSalary);
+        System.out.println("Bonus: " + calculateBonus());
+        System.out.println("Total Salary: " + calculateTotalSalary());
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        Employee e = new Employee();
+
+        String name = sc.next();
+        int salary = sc.nextInt();
+
+        e.setDetails(name, salary);
+        e.display();
+
+    }
+}
+Output:
+Nithish
+20000
+Name: Arun
+Basic Salary: 20000
+Bonus: 2000
+Total Salary: 22000
