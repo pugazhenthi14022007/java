@@ -1,0 +1,414 @@
+The Intelligent Hotel Reservation System
+Concepts: Method overriding, runtime polymorphism, upcasting and dynamic method dispatch.
+Problem Statement
+An international hotel managed by Christopher provides three categories of accommodation to its customers.
+Standard rooms cost ₹1500 per night, deluxe rooms cost ₹2500 per night, and luxury suites cost ₹5000 per night.
+The hotel introduces different discount policies for long-duration reservations. Standard rooms receive a 10% discount when booked for at least five nights. Deluxe rooms receive a 15% discount when booked for at least four nights, while luxury suites receive a 20% discount when booked for at least three nights.
+The software development team wants to process every reservation through a common room reference. However, the final billing behaviour must depend on the actual room category selected by the customer.
+Given the room category and number of nights, calculate the original charge, discount and final payable amount.
+Class and Method Requirements
+Parent class: HotelRoom
+Variable:
+- int nights
+Methods:
+    • double calculateRoomCharge()
+    • double calculateDiscount()
+    • double calculateFinalAmount()
+The base implementations of the first two methods may return zero.
+Child classes:
+    • StandardRoom extends HotelRoom
+    • DeluxeRoom extends HotelRoom
+    • LuxurySuite extends HotelRoom
+Each child class must override:
+    • double calculateRoomCharge()
+    • double calculateDiscount()
+Use a parent class reference to invoke the methods of the selected child object.
+HotelRoom reference
+calculateFinalAmount()
+StandardRoom
+₹1,500
+10% ≥ 5 nights
+DeluxeRoom
+₹2,500
+15% ≥ 4 nights
+LuxurySuite
+₹5,000
+20% ≥ 3 nights
+The actual object determines which overridden method executes at runtime.
+Input Format
+The first line contains the room category.
+    • 1 – Standard room
+    • 2 – Deluxe room
+    • 3 – Luxury suite
+The second line contains the number of nights.
+Output Format
+The first line contains the original room charge.
+The second line contains the discount amount.
+The third line contains the final payable amount.
+Display all monetary values rounded to two decimal places.
+Sample Input 1:
+1
+3
+Sample Output 1:
+4500.00
+0.00
+4500.00
+Sample Input 2:
+1
+5
+Sample Output 2:
+7500.00
+750.00
+6750.00
+Sample Input 3:
+2
+4
+Sample Output 3:
+10000.00
+1500.00
+8500.00
+Sample Input 4:
+2
+3
+Sample Output 4:
+7500.00
+0.00
+7500.00
+Sample Input 5:
+3
+3
+Sample Output 5:
+15000.00
+3000.00
+12000.00
+Sample Input 6:
+3
+2
+Sample Output 6:
+10000.00
+0.00
+10000.00
+Constraints
+    • 1 ≤ roomCategory ≤ 3
+    • 1 ≤ nights ≤ 365
+    • Method overriding must be implemented.
+    • Use the @Override annotation.
+    • A parent class reference must be used.
+    • Room-specific calculations must not be performed inside main().
+    • Expected time complexity: O(1).
+    • 
+Program:
+
+import java.util.Scanner;
+
+class HotelRoom {
+    int nights;
+
+    HotelRoom(int nights) {
+        this.nights = nights;
+    }
+
+    double calculateRoomCharge() {
+        return 0;
+    }
+
+    double calculateDiscount() {
+        return 0;
+    }
+
+    double calculateFinalAmount() {
+        return calculateRoomCharge() - calculateDiscount();
+    }
+}
+
+class StandardRoom extends HotelRoom {
+    StandardRoom(int nights) {
+        super(nights);
+    }
+
+    double calculateRoomCharge() {
+        return nights * 1500;
+    }
+
+    double calculateDiscount() {
+        if (nights >= 5) {
+            return calculateRoomCharge() * 0.10;
+        }
+        return 0;
+    }
+}
+
+class DeluxeRoom extends HotelRoom {
+    DeluxeRoom(int nights) {
+        super(nights);
+    }
+
+   
+    double calculateRoomCharge() {
+        return nights * 2500;
+    }
+
+    double calculateDiscount() {
+        if (nights >= 4) {
+            return calculateRoomCharge() * 0.15;
+        }
+        return 0;
+    }
+}
+
+class LuxurySuite extends HotelRoom {
+    LuxurySuite(int nights) {
+        super(nights);
+    }
+
+    double calculateRoomCharge() {
+        return nights * 5000;
+    }
+
+    
+    double calculateDiscount() {
+        if (nights >= 3) {
+            return calculateRoomCharge() * 0.20;
+        }
+        return 0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int choice = sc.nextInt();
+        int nights = sc.nextInt();
+
+        HotelRoom room;
+
+        if (choice == 1) {
+            room = new StandardRoom(nights);
+        } else if (choice == 2) {
+            room = new DeluxeRoom(nights);
+        } else {
+            room = new LuxurySuite(nights);
+        }
+
+        System.out.printf("%.2f%n", room.calculateRoomCharge());
+        System.out.printf("%.2f%n", room.calculateDiscount());
+        System.out.printf("%.2f%n",room.calculateFinalAmount());
+
+       
+    }
+}
+Output:
+1
+5
+7500.00
+750.00
+6750.00
+
+The Renewable Energy Monitoring System
+Concepts: Abstraction, abstract classes, abstract methods and concrete methods.
+Problem Statement
+A renewable energy research organization managed by Professor Nicholas operates solar, wind and hydroelectric power generation facilities.
+Although every facility produces electrical energy, the method used to estimate its daily production depends on its energy source.
+The research organization wants to establish a common structure for all power generation facilities. Every facility must provide its own energy generation calculation while sharing a common revenue calculation mechanism.
+The following simplified estimation models are used for the research simulation:
+Energy source	Daily energy generation
+Solar	Number of panels × Power per panel in kW × Sunlight hours
+Wind	Number of turbines × Power per turbine in kW × Operating hours × 0.40
+Hydro	Water flow × Height × 9.81 × 0.85 × Operating hours
+The generated energy is sold at ₹6 per kWh.
+Given the details of a power generation facility, calculate its estimated daily energy production and revenue.
+Class and Method Requirements
+Abstract class: PowerPlant
+Variable:
+- String plantName
+Abstract method:
+- abstract double calculateEnergy()
+Concrete methods:
+    • double calculateRevenue()
+    • void displayReport()
+Concrete child classes:
+    • SolarPlant
+    • WindPlant
+    • HydroPlant
+Each child class must extend PowerPlant and implement calculateEnergy().
+Input Format
+The first line contains the plant category.
+    • 1 – Solar
+    • 2 – Wind
+    • 3 – Hydro
+The second line contains the plant name.
+The third line contains three numerical values according to the selected category.
+For solar: Number of panels, power per panel and sunlight hours.
+For wind: Number of turbines, power per turbine and operating hours.
+For hydro: Water flow in cubic metres per second, height in metres and operating hours.
+Output Format
+The first line contains the plant name.
+The second line contains the daily energy generation in kWh.
+The third line contains the estimated daily revenue.
+Display numerical results rounded to two decimal places.
+Sample Input 1:
+1
+SunPower
+100 0.5 6
+Sample Output 1:
+SunPower
+300.00
+1800.00
+Sample Input 2:
+2
+WindTech
+5 100 10
+Sample Output 2:
+WindTech
+2000.00
+12000.00
+Sample Input 3:
+3
+HydroMax
+2 10 5
+Sample Output 3:
+HydroMax
+833.85
+5003.10
+Sample Input 4:
+1
+SolarOne
+50 0.4 8
+Sample Output 4:
+SolarOne
+160.00
+960.00
+Sample Input 5:
+2
+WindOne
+2 50 5
+Sample Output 5:
+WindOne
+200.00
+1200.00
+Sample Input 6:
+3
+RiverPower
+1 20 2
+Sample Output 6:
+RiverPower
+333.54
+2001.24
+Constraints
+    • 1 ≤ plantCategory ≤ 3
+    • 1 ≤ plantName.length() ≤ 50
+    • All numerical parameters are positive.
+    • Each numerical parameter does not exceed 10000.
+    • Operating hours and sunlight hours must not exceed 24.
+    • An abstract class must be implemented.
+    • The abstract class must not be instantiated directly.
+    • Revenue calculation must be implemented only in the parent class.
+    • Expected time complexity: O(1).
+Program:
+
+import java.util.Scanner;
+
+abstract class PowerPlant {
+    String plantName;
+
+    PowerPlant(String plantName) {
+        this.plantName = plantName;
+    }
+
+    abstract double calculateEnergy();
+
+    double calculateRevenue() {
+        return calculateEnergy() * 6;
+    }
+
+    void displayReport() {
+        System.out.println(plantName);
+        System.out.printf("%.2f%n", calculateEnergy());
+        System.out.printf("%.2f%n", calculateRevenue());
+    }
+}
+
+class SolarPlant extends PowerPlant {
+    double panels, power, hours;
+
+    SolarPlant(String name, double panels,
+               double power, double hours) {
+        super(name);
+        this.panels = panels;
+        this.power = power;
+        this.hours = hours;
+    }
+
+    double calculateEnergy() {
+        return panels * power * hours;
+    }
+}
+
+class WindPlant extends PowerPlant {
+    double turbines, power, hours;
+
+    WindPlant(String name, double turbines,
+              double power, double hours) {
+        super(name);
+        this.turbines = turbines;
+        this.power = power;
+        this.hours = hours;
+    }
+
+    double calculateEnergy() {
+        return turbines * power * hours * 0.40;
+    }
+}
+
+class HydroPlant extends PowerPlant {
+    double flow, height, hours;
+
+    HydroPlant(String name, double flow,
+               double height, double hours) {
+        super(name);
+        this.flow = flow;
+        this.height = height;
+        this.hours = hours;
+    }
+
+    double calculateEnergy() {
+        return flow * height * 9.81 * 0.85 * hours;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int choice = sc.nextInt();
+        String name = sc.next();
+
+        double a = sc.nextDouble();
+        double b = sc.nextDouble();
+        double c = sc.nextDouble();
+
+        PowerPlant plant;
+
+        if (choice == 1) {
+            plant = new SolarPlant(name, a, b, c);
+        } else if (choice == 2) {
+            plant = new WindPlant(name, a, b, c);
+        } else {
+            plant = new HydroPlant(name, a, b, c);
+        }
+
+        plant.displayReport();
+
+        
+    }
+}
+
+Output:
+1
+SunPower
+100 0.5 6
+
+SunPower
+300.00
+1800.00
