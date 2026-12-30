@@ -1,0 +1,295 @@
+Problem 1: The Smart Parking Revenue System
+Basic | Arrays
+Concepts: Array traversal, frequency counting and mathematical operations.
+Problem Statement
+A shopping mall managed by Mr. Anthony introduces an automated parking system to calculate parking charges based on the duration for which vehicles occupy parking spaces.
+The system records the parking duration of every vehicle in hours. During a monthly financial review, the accounts manager, Shalini, decides to classify vehicles into three different categories based on their parking duration.
+Vehicles parked for up to two hours are charged ₹30. Vehicles parked for more than two hours but not exceeding five hours are charged ₹50. Vehicles parked for more than five hours are charged ₹100.
+Given the parking duration of every vehicle, write a Java program to determine how many vehicles belong to each category and the total revenue generated.
+Input Format
+The first line contains an integer N representing the number of vehicles.
+The second line contains N space-separated integers representing their parking durations in hours.
+Output Format
+The first line contains three space-separated integers representing the number of vehicles in the ₹30, ₹50 and ₹100 categories, respectively.
+The second line contains the total parking revenue.
+
+Problem 1 — Sample Test Cases
+Sample Input 1:
+6
+1 3 6 2 5 8
+Sample Output 1:
+2 2 2
+360
+Sample Input 2:
+5
+1 2 1 2 2
+Sample Output 2:
+5 0 0
+150
+Sample Input 3:
+4
+3 4 5 3
+Sample Output 3:
+0 4 0
+200
+Sample Input 4:
+4
+6 7 8 10
+Sample Output 4:
+0 0 4
+400
+Sample Input 5:
+1
+5
+Sample Output 5:
+0 1 0
+50
+Sample Input 6:
+8
+2 3 5 6 1 10 4 12
+Sample Output 6:
+2 3 3
+510
+Constraints
+    • 1 ≤ N ≤ 10⁵
+    • 1 ≤ arr[i] ≤ 24
+    • Every vehicle must belong to exactly one category.
+    • Sorting is not permitted.
+    • Expected time: O(N); auxiliary space: O(1).
+ 
+Program
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int c30 = 0, c50 = 0, c100 = 0;
+        int total = 0;
+
+        for (int i = 0; i < n; i++) {
+            int a = sc.nextInt();
+
+            if (a <= 2) {
+                c30++;
+                total += 30;
+            }
+            else if (a <= 5) {
+                c50++;
+                total += 50;
+            }
+            else {
+                c100++;
+                total += 100;
+            }
+        }
+
+        System.out.println(c30 + " " + c50 + " " + c100);
+        System.out.println(total);
+
+      
+    }
+}
+Input:
+6
+1 3 6 2 5 8
+Output:
+2 2 2
+360
+Problem 2: The Digital Library’s Secret Identification Code
+Basic to Intermediate | Strings
+Concepts: Character frequency, duplicate handling and StringBuilder.
+Problem Statement
+An international digital library maintained by Professor Isabella stores thousands of electronic documents. Every document is assigned a textual identification code containing lowercase English letters.
+During a database migration, the technical assistant, Vishal, discovers that some identification codes contain unnecessary repeated characters.
+The library introduces a new identification mechanism in which every character must appear only once. Whenever a character occurs multiple times, only its first occurrence must be preserved, while all subsequent occurrences must be removed.
+The relative order of the preserved characters must remain unchanged because their arrangement represents the document’s original classification. Given the original identification code, generate the modified code and the number of removed characters.
+Input Format
+A single string S representing the original document identification code.
+Output Format
+The first line contains the modified identification code.
+The second line contains the number of characters removed.
+
+Problem 2 — Sample Test Cases
+Sample Input 1:
+programming
+Sample Output 1:
+progamin
+3
+Sample Input 2:
+banana
+Sample Output 2:
+ban
+3
+Sample Input 3:
+abcdef
+Sample Output 3:
+abcdef
+0
+Sample Input 4:
+aaaaaa
+Sample Output 4:
+a
+5
+Sample Input 5:
+mississippi
+Sample Output 5:
+misp
+7
+Sample Input 6:
+abacabadabacaba
+Sample Output 6:
+abcd
+11
+Constraints
+    • 1 ≤ S.length() ≤ 10⁵
+    • Lowercase English letters only.
+    • Preserve the first occurrence of each character and the original relative order.
+    • Sorting is not permitted.
+    • Expected time: O(N); auxiliary space: O(1), excluding output.
+    
+
+Program:
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.nextLine();
+
+        int arr[] = new int[26];
+           int count = 0;
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            if (arr[ch - 'a'] == 0) {
+                sb.append(ch);
+                arr[ch - 'a']++;
+            }
+            else {
+                count++;
+            }
+        }
+
+        System.out.println(sb);
+        System.out.println(count);
+
+        
+    }
+}
+Input :
+Programming
+Output:
+progamin
+3
+
+Problem 3: The Mountain Signal Transmission Network
+Intermediate | Arrays
+Concepts: Suffix maximum and array traversal.
+Problem Statement
+A telecommunications company led by engineer Nicholas installs several signal transmission towers along a straight mountain highway. Each tower has a specific height depending on the geographical conditions of its location.
+During a network performance investigation, engineer Pavithra discovers that certain towers can transmit signals towards the eastern end of the highway without being obstructed by other towers.
+A tower is considered suitable for uninterrupted transmission only when its height is strictly greater than the height of every tower located to its right. The tower situated at the extreme right is automatically considered suitable because no other tower exists beyond it.
+Given the heights of all towers, determine the heights of the towers capable of uninterrupted transmission in their original geographical order and their total count.
+Input Format
+The first line contains an integer N representing the number of towers.
+The second line contains N space-separated integers representing their heights.
+Output Format
+The first line contains the heights of all suitable towers in their original order.
+The second line contains the total number of suitable towers.
+
+Problem 3 — Sample Test Cases
+Sample Input 1:
+6
+16 17 4 3 5 2
+Sample Output 1:
+17 5 2
+3
+Sample Input 2:
+5
+1 2 3 4 5
+Sample Output 2:
+5
+1
+Sample Input 3:
+5
+50 40 30 20 10
+Sample Output 3:
+50 40 30 20 10
+5
+Sample Input 4:
+5
+7 7 7 7 7
+Sample Output 4:
+7
+1
+Sample Input 5:
+7
+10 5 12 3 8 6 2
+Sample Output 5:
+12 8 6 2
+4
+Sample Input 6:
+1
+100
+Sample Output 6:
+100
+1
+Constraints
+    • 1 ≤ N ≤ 10⁵
+    • 1 ≤ arr[i] ≤ 10⁹
+    • A suitable tower must be strictly taller than every tower to its right.
+    • Towers of equal height can obstruct one another.
+    • Preserve the original order; sorting is not permitted.
+    • Expected time: O(N); auxiliary space: O(1), excluding output.
+
+Program:
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int arr[] = new int[n];
+        int result[] = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int max = -1;
+        int count = 0;
+
+        for (int i = n - 1; i >= 0; i--) {
+            if (arr[i] > max) {
+                result[count] = arr[i];
+                count++;
+                max = arr[i];
+            }
+        }
+
+        for (int i = count - 1; i >= 0; i--) {
+            System.out.print(result[i] + " ");
+        }
+
+        System.out.println();
+        System.out.println(count);
+
+    }
+}
+Input:
+1
+100
+Output:
+100
+1
