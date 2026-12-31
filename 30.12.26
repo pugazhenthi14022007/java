@@ -1,0 +1,437 @@
+-------------------------------------------------------------Binary Search-------------------------------------------------
+
+Program: (My Method)
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) throws Exception {
+      Scanner sc = new Scanner(System.in);
+      int n = sc.nextInt();
+      int arr[] = new int[n];
+      for(int i=0;i<n;i++)
+      arr[i] = sc.nextInt();
+      int k = sc.nextInt();
+      int f=0, l=n-1;
+      while(f<=l){
+        int m=(f+l)/2;
+        if(arr[m]==k){
+        System.out.println("found");
+        System.exit(0);
+        }
+        else if(arr[m]<k){
+          f=m+1;
+        }
+        else{
+          l=m-1;
+        }
+      }
+      System.out.println("not found");
+    }
+}
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+The Automated Product Registration System
+
+Concepts: Search insert position and lower bound.
+
+Problem Statement
+
+An international manufacturing company managed by Benjamin maintains a digital catalogue containing unique product identification numbers arranged in ascending order.
+
+Whenever a new product is manufactured, the registration department must determine its appropriate position in the existing catalogue without disturbing the ascending arrangement.
+
+If the product identification number already exists, the system must return its current position. Otherwise, it must identify the position where the new identification number should be inserted.
+
+The software engineer, Akshaya, wants to determine the appropriate position without physically inserting the product into the array.
+
+Develop an efficient searching mechanism to solve this problem.
+
+Input Format
+
+The first line contains an integer N.
+
+The second line contains N distinct product identification numbers in ascending order.
+
+The third line contains the new product identification number K.
+
+Output Format
+
+Print the zero-based index of the existing product or the position where the new product should be inserted.
+
+Sample Input 1:
+
+4
+1 3 5 6
+5
+
+Sample Output 1:
+
+2
+
+Sample Input 2:
+
+4
+1 3 5 6
+2
+
+Sample Output 2:
+
+1
+
+Sample Input 3:
+
+4
+1 3 5 6
+7
+
+Sample Output 3:
+
+4
+
+Sample Input 4:
+
+4
+10 20 30 40
+5
+
+Sample Output 4:
+
+0
+
+Sample Input 5:
+
+1
+100
+150
+
+Sample Output 5:
+
+1
+
+Sample Input 6:
+
+6
+10 20 30 40 50 60
+45
+
+Sample Output 6:
+
+4
+
+Constraints
+
+1 ≤ N ≤ 10⁶
+
+−10⁹ ≤ arr[i], K ≤ 10⁹
+
+All array elements are distinct.
+
+The array must not be modified.
+
+Expected searching time complexity: O(log N).
+
+Expected auxiliary space complexity: O(1).
+
+
+Program 1:
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+        int k = sc.nextInt();
+        int f = 0;
+        int l = n - 1;
+        int ans = n;
+        while (f <= l) {
+            int m = (f + l) / 2;
+            if (arr[m] == k) {
+                ans = m;
+                break;
+            } else if (arr[m] < k) {
+                f = m + 1;
+            } else {
+                ans = m;
+                l = m - 1;
+            }
+        }
+        System.out.println(ans);
+    }
+}
+
+
+Program 2:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) throws Exception {
+      Scanner sc = new Scanner(System.in);
+      int n = sc.nextInt();
+      int arr[] = new int[n];
+      for(int i=0;i<n;i++)
+      arr[i] = sc.nextInt();
+      int k = sc.nextInt();
+      int f=0, l=n-1;
+      while(f<=l){
+        int m=(f+l)/2;
+        if(arr[m]==k){
+        System.out.println(m);
+        System.exit(0);
+        }
+        else if(arr[m]<k){
+          f=m+1;
+        }
+        else{
+          l=m-1;
+        }
+      }
+      System.out.println(f);
+    }
+}
+
+
+-----------------------------------------------------------------------------------------------------------
+
+The Historical Transaction Investigation
+
+Concepts: First occurrence, last occurrence and modified binary search.
+
+Problem Statement
+
+A financial investigation department managed by Mr. Christopher maintains historical transaction records arranged in ascending order of transaction amounts.
+
+During an investigation, the financial analyst, Nivetha, identifies a suspicious transaction amount that may appear multiple times in the database.
+
+The department wants to retrieve the entire range of records associated with that particular transaction amount.
+
+However, some transaction amounts appear thousands of times. Searching through every occurrence individually would delay the investigation.
+
+Develop an efficient program to determine the starting position, ending position and total number of records containing the specified transaction amount.
+
+Input Format
+
+The first line contains an integer N.
+
+The second line contains N transaction amounts sorted in non-decreasing order.
+
+The third line contains the transaction amount K to be searched.
+
+Output Format
+
+Print the first occurrence index, last occurrence index and total number of occurrences.
+
+If the transaction amount does not exist, print -1 -1 0.
+
+Target = 20, First occurrence = 1, Last occurrence = 4
+
+Sample Input 1:
+
+7
+10 20 20 20 20 30 40
+20
+
+Sample Output 1:
+
+1 4 4
+
+Sample Input 2:
+
+6
+1 2 3 4 5 6
+4
+
+Sample Output 2:
+
+3 3 1
+
+Sample Input 3:
+
+5
+8 8 8 8 8
+8
+
+Sample Output 3:
+
+0 4 5
+
+Sample Input 4:
+
+5
+10 20 30 40 50
+25
+
+Sample Output 4:
+
+-1 -1 0
+
+Sample Input 5:
+
+6
+1 1 1 2 3 4
+1
+
+Sample Output 5:
+
+0 2 3
+
+Sample Input 6:
+
+7
+2 4 6 8 10 10 10
+10
+
+Sample Output 6:
+
+4 6 3
+
+Constraints
+
+1 ≤ N ≤ 10⁶
+
+−10⁹ ≤ arr[i], K ≤ 10⁹
+
+Duplicate elements are permitted.
+
+The array is sorted in non-decreasing order.
+
+Linear traversal to count occurrences is not permitted.
+
+Expected searching time complexity: O(log N).
+
+Expected auxiliary space complexity: O(1).
+
+
+Program:
+
+import java.util.*;
+class Main{
+  public static int binary(int arr[],int l,int r,int key,boolean f,int res){
+    if(l>r)
+      return res;
+    int m=l+(r-l)/2;
+    if(arr[m]==key){
+      if(!f)
+      return binary(arr,l,m-1,key,f,m);
+      else
+      return binary(arr,m+1,r,key,f,m);
+    }else if(arr[m]<key)
+    return binary(arr,m+1,r,key,f,res);
+    else
+    return binary(arr,l,m-1,key,f,res);
+  }
+public static void main (String args[]){
+  Scanner sc=new Scanner(System.in);
+  int n=sc.nextInt();
+  int arr[]=new int[n];
+  for(int i=0;i<n;i++)
+  arr[i]=sc.nextInt();
+  int key=sc.nextInt();
+  int l=0,r=n-1;
+  int first=binary(arr,l,r,key,false,-1);
+  int last=binary(arr,l,r,key,true,-1);
+  if(first!=-1 && last!=-1){
+    System.out.println(first+" "+last+" "+(last-first+1));
+  }else{
+    System.out.println("-1 -1 0");
+  }
+}
+}
+
+---------------------------------------------------------------------------------------------------------------------
+
+
+Similar Leetcode Prob -> 34, 35
+
+
+------------------------------------------------------Binary Search---------------------------------------------------------
+
+
+Program:
+
+import java.util.*;
+class Main{
+public static void main (String args[]){
+  Scanner sc=new Scanner(System.in);
+  int n=sc.nextInt();
+  int arr[]=new int[n];
+  for(int i=0;i<n;i++)
+  arr[i]=sc.nextInt();
+  for(int i=0;i<n-1;i++){
+    for(int j=0;j<n-i-1;j++){
+      if(arr[j]>arr[j+1]){
+        int t=arr[j];
+        arr[j]=arr[j+1];
+        arr[j+1]=t;
+      }
+    }
+  }
+  System.out.println(Arrays.toString(arr));
+}
+}
+
+----------------------------------------------------Selection Sort-----------------------------------------------------------
+
+Program: (My Method)
+
+
+import java.util.*;
+class Main{
+public static void main (String args[]){
+  Scanner sc=new Scanner(System.in);
+  int min=0,m=0;
+  int n=sc.nextInt();
+  int arr[]=new int[n];
+  for(int i=0;i<n;i++)
+  arr[i]=sc.nextInt();
+  for(int i=0;i<n;i++){
+    m=i;
+    for(int j=i;j<n;j++){
+      if(arr[j]<arr[m]){
+      m=j;
+      }
+    }
+    int temp = arr[i];
+    arr[i]=arr[m];
+    arr[m]=temp;
+  }
+  System.out.println(Arrays.toString(arr));
+}
+}
+
+
+--------------------------------------------------------Insertion Sort---------------------------------------------------
+
+
+Program:
+
+import java.util.*;
+
+class Main{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+        arr[i]=sc.nextInt();
+        }
+        for(int i=1;i<n;i++){
+            int key=arr[i];
+            int j;
+            for(j=i-1; j>=0 && arr[j]>key; j--){
+                arr[j+1]=arr[j];
+            }
+            arr[j+1]=key;
+            
+        System.out.println(Arrays.toString(arr));
+        }
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+
