@@ -1,0 +1,248 @@
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int sum = 0,samp=0;
+      System.out.print("Enter the size: ");
+      int n = sc.nextInt();
+      int arr[]=new int[n];
+      for(int i = 0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int lucky = sc.nextInt();
+      for(int i = 0;i<n;i++){
+        samp = arr[i];
+        while(samp>0){
+          int last = samp%10;
+          if(last == lucky){
+          sum=sum+arr[i];
+          samp/=10;
+          break;
+          }
+          else
+          samp/=10;
+        }
+      }
+      System.out.println("\nAnswer: "+sum);
+    }
+}
+
+
+------------------------------------------------------Min and Max in array----------------------------------
+
+Program:
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int min=arr[0],max=arr[0];
+      for(int i=0;i<n;i++){
+        if(arr[i]<min)
+        min=arr[i];
+        else if(arr[i]>max)
+        max=arr[i];
+      }
+      System.out.println(min+" "+max);
+    }
+}
+
+
+-------------------------------------------------------2nd Max in array-----------------------------------
+
+Program: (My Method)
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int min=arr[0],max=arr[0],max2=arr[1];
+      for(int i=0;i<n;i++){
+        if(arr[i]>max){
+          max2=max;
+          max=arr[i];
+        }
+        if(arr[i]<min || arr[i]>min){
+        if(arr[i]<max && arr[i]>max2)
+        max2=arr[i];
+        }
+        if(arr[i]<min)
+        min=arr[i];
+      }
+      System.out.println(max2);
+    }
+}
+
+
+Program: (Sir Method 1)
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int max=Integer.MIN_VALUE,mi=-1;
+      for(int i=0;i<n;i++){
+        if(max<arr[i]){
+          max=arr[i];
+          mi=i;
+        }
+      }
+      max=Integer.MIN_VALUE;
+      for(int i=0;i<n;i++){
+        if(max<arr[i] && i!=mi)
+        max=arr[i];
+      }
+      System.out.println(max);
+    }
+}
+
+
+Program: (Sir Method 2) (Best method) 
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      for(int i=0;i<n;i++)
+      arr[i]=sc.nextInt();
+      int max=arr[0],smax=arr[1];
+      if(max<smax){
+        max=arr[1];
+        smax=arr[0];
+      }
+      for(int i=2;i<n;i++){
+        if(max<arr[i]){
+          smax=max;
+          max=arr[i];
+        }
+        else if(smax<arr[i] && max>arr[i])
+        smax=arr[i];
+      }System.out.println(smax);
+    }
+}
+
+
+----------------------------------------------------------------Kth Maximum in Array----------------------
+
+Program: (My Method)
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n=sc.nextInt();
+      int arr[]=new int[n];
+      int brr[]=new int[n];
+      for(int i=0;i<n;i++){
+      arr[i]=sc.nextInt();
+      brr[i]=0;
+      }
+      int k=sc.nextInt();
+      int max=Integer.MIN_VALUE, h=0;
+      for(int i=0;i<k;i++){
+        max=Integer.MIN_VALUE;
+        for(int j=0;j<n;j++){
+          if(brr[j]!=1){
+            if(arr[j]>max){
+            max=arr[j];
+            h=j;
+            }
+          }
+        }
+        brr[h]=1;
+      }
+      System.out.println(max);
+    }
+}
+
+
+Program: (Sir Method)
+
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+        arr[i] = sc.nextInt();
+        }
+        int k = sc.nextInt();
+        for (int i = 1; i <= k; i++) {
+        int max = Integer.MIN_VALUE;
+        int index = -1;
+        for (int j = 0; j < n; j++) {
+        if (arr[j] > max) {
+        max = arr[j];
+        index = j;
+       }
+         }
+       if (i == k) {
+       System.out.println(max);
+      }
+      arr[index] = Integer.MIN_VALUE;
+        }
+    }
+}
+
+------------------------------------------------------Today's Task-----------------------------------------------------
+
+Program:
+
+import java.util.Scanner;
+public class Main {
+    public static void Binary(int n) {
+        if (n > 1) {
+            Binary(n / 2);
+        }
+        System.out.print(n % 2);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            Binary(n);
+            System.out.println();
+    }
+}
+
+Program:
+
+import java.util.Scanner;
+public class Main {
+    static int[] memo = new int[46];
+    public static int count(int n) {
+        if (n <= 2) {
+            return n;
+        }
+        if (memo[n] > 0) {
+            return memo[n];
+        }
+        memo[n] = count(n - 1) + count(n - 2);
+        return memo[n];
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        System.out.println(count(n));
+    }
+}
