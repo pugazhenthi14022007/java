@@ -1,0 +1,190 @@
+-----------------------------------------Primitive Numbers to Object Type (Example Prog.)--------------------------------------------
+
+Program:
+
+import java.util.*;
+import java.lang.*;
+public class Main {
+    public static void main(String[] args) {
+      byte a = 5;
+      String s1 = "15";
+      Byte a2 = new Byte(s1);
+      Byte a1 = new Byte(a);
+      System.out.println(a2+a1);
+    }
+}
+
+-----------------------------------------Object Type to Primitive Numbers (Example Prog.)----------------------------------------------
+
+
+Program:
+
+import java.util.*;
+import java.lang.*;
+public class Main {
+    public static void main(String[] args) {
+      Integer a = 10;
+      int a1 = a.intValue();
+      System.out.println(a1);
+    }
+}
+
+---------------------------------------Primitive Numbers to String object (Example Prog.)------------------------------------------------
+
+Program:
+
+import java.util.*;
+import java.lang.*;
+public class Main {
+    public static void main(String[] args) {
+      int a = 100;
+      String b = Integer.toString(a);
+      System.out.println(b);
+    }
+}
+
+--------------------------------------String object to Primitive numbers (Example Prog.)-----------------------------------------------
+
+Program:
+
+class Sample{
+public static void main(String arg[]){
+int n = arg.length;
+int sum = 0;
+for(int i=0;i<n;i++){
+sum = sum+Integer.parseInt(arg[i]);
+}
+System.out.println(sum);
+}
+}
+
+------------------------------------------Numeric String Object to Primitive Numbers----------------------------------------------------
+
+Program:
+
+import java.util.*;
+import java.lang.*;
+public class Main {
+    public static void main(String[] args) {
+      String s = "123";
+      Integer a = Integer.valueOf(s);
+      System.out.println(a);
+    }
+}
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+							User - Defined Packages (Eg. Program)
+
+
+Program:
+
+		Student.java
+
+package College;
+public class Student{
+int r;
+String n;
+double a;
+public Student(int roll, String name, double avg){
+r = roll;
+n = name;
+a = avg;
+}
+public void print(){
+System.out.println("Student Roll no: "+r);
+System.out.println("Student name: "+n);
+System.out.println("Student Average: "+a);
+}
+}
+
+
+		Stud.java
+
+import College.*;
+class Stud{
+public static void main(String arg[]){
+Student s1 = new Student(101,"Rahul",95.5);
+s1.print();
+}
+}
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------Server and Client Chat1----------------------------------------------
+
+Program:
+
+import java.net.*;
+import java.io.*;
+class chatServer
+{
+public static void main (String args[]) throws Exception
+{
+ServerSocket ss ;
+DataInputStream uin ;
+DataInputStream din ;
+PrintStream p ;
+Socket s ;
+try
+{
+ss = new ServerSocket (1711) ;
+s = ss.accept();
+din = new DataInputStream (s.getInputStream() ) ;
+uin = new DataInputStream (System.in) ;
+p = new PrintStream (s.getOutputStream() ) ;
+String str ;
+String str1 ;
+while(true)
+{
+str = din.readLine() ;
+while ( !(str.equalsIgnoreCase("end") ) )
+{
+System.out.println ("Message from Client : " + str ) ;
+System.out.print ("Enter the message : " ) ;
+str1 = uin.readLine();
+p.println(str1);
+str = din.readLine();
+}
+}
+}
+catch(IOException e)
+{
+}
+}
+}
+
+import java.net.*;
+import java.io.*;
+class chatClient
+{
+public static void main (String args[]) throws Exception
+{
+Socket s ;
+DataInputStream dis;
+PrintStream p;
+InetAddress i = InetAddress.getLocalHost();
+String msg ;
+s = new Socket (i,1711) ;
+dis = new DataInputStream(s.getInputStream());
+p = new PrintStream(s.getOutputStream());
+DataInputStream uin = new DataInputStream (System.in) ;
+String str;
+System.out.print( "Enter the message : " ) ;
+str = uin.readLine();
+while(!(str.equalsIgnoreCase("end")))
+{
+p.println(str);
+msg=dis.readLine();
+System.out.println( "Message from Server : " + msg ) ;
+System.out.print( "Enter the message : " ) ;
+str = uin.readLine() ;
+}
+}
+}
+
+
+------------------------------------------------------------------Linear Search-------------------------------------------------------------
+
+Program:
+
+
