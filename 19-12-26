@@ -1,0 +1,639 @@
+Program:
+
+class Solution {
+    public int maxArea(int[] height) {
+        int left=0;
+        int right=height.length - 1;
+        int maxArea=0;
+        while (left<right) {
+            int width=right - left;
+            int minHeight=Math.min(height[left], height[right]);
+            maxArea=Math.max(maxArea, width*minHeight);
+            if (height[left]<height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+        return maxArea;
+    }
+}
+
+
+----------------------------------------------Rotten Fruites Program------------------------------
+
+
+Program:
+
+import java.util.*;
+public class Main {
+  static int row, col;
+  public static boolean process(int arr[][], int i, int j, int n, int m) {
+    boolean changed = false;
+
+    if (i + 1 < n && arr[i + 1][j] == 1) {
+      arr[i + 1][j] = 4;
+      changed = true;
+    }
+    if (i - 1 >= 0 && arr[i - 1][j] == 1) {
+      arr[i - 1][j] = 4;
+      changed = true;
+    }
+    if (j + 1 < m && arr[i][j + 1] == 1) {
+      arr[i][j + 1] = 4;
+      changed = true;
+    }
+    if (j - 1 >= 0 && arr[i][j - 1] == 1) {
+      arr[i][j - 1] = 4;
+      changed = true;
+    }
+    return changed;
+  }
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int fresh = 0, min = 0;
+    int n = sc.nextInt();
+    int m = sc.nextInt();
+    int arr[][] = new int[n][m];
+    for (int i = 0; i < n; i++) {
+      for (int j = 0; j < m; j++) {
+        arr[i][j] = sc.nextInt();
+        if (arr[i][j] == 1) {
+          fresh++;
+        }
+      }
+    }
+    if (fresh == 0) {
+      System.out.println(min);
+    } else {
+      boolean rotten = true;
+      while (rotten) {
+        rotten = false;
+        for (int i = 0; i < n; i++) {
+          for (int j = 0; j < m; j++) {
+            if (arr[i][j] == 2) {
+              if (process(arr, i, j, n, m)) {
+                rotten = true;
+              }
+            }
+          }
+        }
+        if (rotten) {
+          for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+              if (arr[i][j] == 4) {
+                arr[i][j] = 2;
+                fresh--;
+              }
+            }
+          }
+          min++;
+        }
+      }
+      if (fresh == 0) {
+        System.out.println(min);
+      } else {
+        System.out.println(-1);
+      }
+    }
+  }
+}
+
+Program: (Sir Method):
+
+
+import java.util.*;
+class Rotten
+{
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n=sc.nextInt();
+int m=sc.nextInt();
+int arr[][]=new int[n][m];
+int fresh=0,min=0;
+for(int i=0;i<n;i++){
+  for(int j=0;j<m;j++){
+      arr[i][j]=sc.nextInt();
+      if(arr[i][j]==1)
+	fresh++;
+  }
+}
+if(fresh==0)
+System.out.println(min);
+else
+{
+   boolean rotten=true;
+   while(rotten)
+   {
+	rotten=false;
+	for(int i=0;i<n;i++)
+	{
+	  for(int j=0;j<m;j++)
+	   {
+	     if(arr[i][j]==2)
+	     {
+		if(i<n-1 && arr[i+1][j]==1)
+		{
+		  arr[i+1][j]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(i>0 && arr[i-1][j]==1)
+		{
+		  arr[i-1][j]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(j<m-1 && arr[i][j+1]==1)
+		{
+		  arr[i][j+1]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(j>0 && arr[i][j-1]==1)
+		{
+		  arr[i][j-1]=3;
+		  fresh--;
+		  rotten=true;
+		}
+	    }
+	}
+	}
+	for(int i=0;i<n;i++)
+	{
+	  for(int j=0;j<m;j++)
+	   {
+		if(arr[i][j]==3)
+			arr[i][j]=2;
+	   }
+	}
+	if(rotten)
+	   min++;
+    }
+    if(fresh==0)
+	System.out.println(min);
+    else
+	System.out.println("-1");
+  }
+}
+}
+
+----------------------------------------------------------------
+
+The Railway Cargo Loading Challenge
+
+Problem Statement
+
+A railway logistics corporation managed by Jonathan transports cargo containers of different weights using a specially designed cargo train.
+
+The containers arrive at the loading station in a predetermined sequence, and their order cannot be changed. Each day, the train transports a consecutive group of containers whose combined weight does not exceed its carrying capacity.
+
+A container cannot be divided into smaller portions, and every container must be transported within D days.
+
+The production manager, Madhumitha, wants to hire a train with the smallest possible carrying capacity because hiring costs increase with capacity.
+
+Given the container weights and the maximum permitted delivery duration, determine the minimum train capacity required to complete the transportation.
+
+Input Format
+
+The first line contains two integers N and D representing the number of containers and the maximum permitted delivery duration.
+
+The second line contains N container weights.
+
+Output Format
+
+Print the minimum carrying capacity required to transport all containers within D days.
+
+Sample Input 1:
+10 5
+1 2 3 4 5 6 7 8 9 10
+
+Sample Output 1:
+15
+
+Sample Input 2:
+6 3
+3 2 2 4 1 4
+
+Sample Output 2:
+6
+
+Sample Input 3:
+5 4
+1 2 3 1 1
+
+Sample Output 3:
+3
+
+Constraints
+
+1 ≤ D ≤ N ≤ 10⁵
+
+1 ≤ arr[i] ≤ 10⁹
+
+The original container order must be preserved.
+
+Containers cannot be divided.
+
+Use long for carrying capacity.
+
+Expected time complexity: O(N log S), where S is the sum of all weights.
+
+Expected auxiliary space complexity: O(1).
+
+
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int load=0,day=1,max=0;
+      int con = sc.nextInt();
+      int arr[] = new int[con];
+      int w = sc.nextInt();
+      for(int i=0;i<con;i++){
+      arr[i] = sc.nextInt();
+      max = Math.max(max,arr[i]);
+      }
+      while(true){
+      for(int c:arr){
+        if(load+c>max){
+          day++;
+          load=0;
+        }
+        load+=c;
+      }
+      if(day<=D)
+      break;
+      else{
+        max++;
+        continue;
+      }
+      }
+      System.out.println(max);
+    }
+}
+
+
+---------------------------------------------------------------------------------------
+
+The Robot's Warehouse Exploration
+
+Concepts: Spiral matrix traversal and boundary management.
+
+Problem Statement
+
+A logistics company develops an automated robot under the supervision of engineers Ethan and Vaishnavi. The robot is responsible for collecting packages from a rectangular warehouse containing several storage compartments.
+
+The robot begins its journey at the top-left compartment and initially moves towards the right. Whenever it reaches the warehouse boundary or a previously visited compartment, it turns 90 degrees clockwise and continues its journey.
+
+The robot must visit every compartment exactly once until all packages have been collected.
+
+Given the identification numbers of the packages stored in the warehouse, determine the order in which the robot collects them.
+
+Packages collected: 12 / 12
+
+1 2 3 4 8 12 11 10 9 5 6 7
+
+ResetPreviousNext
+
+Input Format
+
+The first line contains R and C.
+
+The next R lines contain C integers representing package identification numbers.
+
+Output Format
+
+Print the package identification numbers in the order in which the robot collects them.
+
+Sample Input 1:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Sample Output 1:
+
+1 2 3 6 9 8 7 4 5
+
+Sample Input 2:
+
+3 4
+1 2 3 4
+5 6 7 8
+9 10 11 12
+
+Sample Output 2:
+
+1 2 3 4 8 12 11 10 9 5 6 7
+
+Sample Input 3:
+
+2 2
+10 20
+30 40
+
+Sample Output 3:
+
+10 20 40 30
+
+Constraints
+
+1 ≤ R, C ≤ 500
+
+−10⁹ ≤ arr[i][j] ≤ 10⁹
+
+Every position must be visited exactly once.
+
+Do not use an additional visited matrix.
+
+Expected time complexity: O(R × C).
+
+Expected auxiliary space complexity: O(1), excluding output storage.
+
+
+Program:   (Incomplete)
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int r=sc.nextInt();
+      int c=sc.nextInt();
+      int top=0,left=0,right=c-1,bottom=r-1;
+      int arr[][]=new int[r][c];
+      for(int i=0;i<r;i++){
+        for(int j=0;j<c;j++){
+          arr[i][j]=sc.nextInt();       
+        }
+      }
+      while(top<=bottom && left<=right){
+        for(int i=0;i<c;i++){
+          System.out.print(arr[i][top]+" ");
+          top++;
+        }
+        System.out.println();
+        for(int i=0;i<r;i++){
+          System.out.print(arr[top]+" ");
+          right--;
+        }
+        for(int i=right;i<left;i--){
+          System.out.print(arr[bottom][i]+" ");
+          bottom--;
+        }
+        for(int i=bottom;i<top;i++){
+          System.out.print(arr[left][i]+" ");
+          left++;
+        }
+      }
+    }
+}
+
+-------------------------------------------------------------------------String Palindrome----------------------------------
+
+Program: (My Method)
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      String n = sc.nextLine();
+      n=n.toLowerCase();
+      String sam="";
+      for(int i=n.length();i>0;i--){
+        sam=sam+n.charAt(i-1);
+      }
+      sam=sam.toLowerCase();
+      if(n.equals(sam))
+      System.out.println("palindrome");
+      else
+      System.out.println("Not palindrome");
+    }
+}
+
+Time Complexity ->  O(n)
+
+Program: (Sir Method)
+
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1 = sc.nextLine();
+        int left = 0;
+        int right = s1.length() - 1;
+        boolean isPalindrome = true;
+        while (left < right) {
+            if (s1.charAt(left) != s1.charAt(right)) {
+            isPalindrome = false;
+            break;
+            }
+            left++;
+            right--;
+        }
+        if (isPalindrome) {
+            System.out.println("Palindrome");
+        } else {
+            System.out.println("Not Palindrome");
+        }
+    }
+}
+
+-------------------------------------------------------------------
+
+The Secret Communication Analysis
+
+Concepts: String traversal, character classification and ASCII values.
+
+Problem Statement
+
+A cybersecurity organization develops a communication monitoring system under the supervision of Dr. Alexander. Every message received by the organization contains a combination of uppercase letters, lowercase letters, numerical digits, spaces and special characters.
+
+Before transferring the messages to the investigation department, his assistant, Nandhini, must prepare a statistical report describing the composition of each message.
+
+The report must separately identify the number of uppercase letters, lowercase letters, digits, spaces and special characters present in the received message.
+
+Write a Java program to generate the required communication report.
+
+Input Format
+
+A single line containing a string S representing the received message.
+
+Output Format
+
+Print five space-separated integers representing the number of uppercase letters, lowercase letters, digits, spaces and special characters, respectively.
+
+Sample Input 1:
+
+Hello World123!
+
+Sample Output 1:
+
+2 8 3 1 1
+
+Sample Input 2:
+
+JAVA2026
+
+Sample Output 2:
+
+4 0 4 0 0
+
+Sample Input 3:
+
+hello world
+
+Sample Output 3:
+
+0 10 0 1 0
+
+Sample Input 4:
+
+12345
+
+Sample Output 4:
+
+0 0 5 0 0
+
+Constraints
+
+1 ≤ S.length() ≤ 10⁵
+
+The string contains printable ASCII characters only.
+
+Every character must belong to exactly one category.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
+
+
+Program:
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int up=0,down=0,d=0,spa=0,spe=0,ascii=0;
+        String s = sc.nextLine();
+        int len = s.length();
+        for(int i=0;i<len;i++){
+          if((ascii=s.charAt(i))>=65 && (ascii=s.charAt(i))<=90)
+          up++;
+          else if((ascii=s.charAt(i))>=97 && (ascii=s.charAt(i))<=122)
+          down++;
+          else if(((ascii=s.charAt(i))>=32 && (ascii=s.charAt(i))<=47) || ((ascii=s.charAt(i))>=58 && (ascii=s.charAt(i))<=64) || ((ascii=s.charAt(i))>=91 && (ascii=s.charAt(i))<=96) || ((ascii=s.charAt(i))>=123 && (ascii=s.charAt(i))<=126))
+          spe++;
+          else if(s.charAt(i)==' ')
+          spa++;
+          else
+          d++;
+        }
+        System.out.println(up+" "+down+" "+d+" "+spa+" "+spe);
+    }
+}
+
+
+
+-----------------------------------------------------------
+
+Problem 3: The Unique Product Identification
+
+Concepts: Character frequency and first non-repeating character.
+
+Problem Statement
+
+A manufacturing company managed by Richard assigns a textual identification code to every product. During a quality inspection, the company introduces a special identification system that selects the first character appearing exactly once in a product's code.
+
+The quality control officer, Harini, notices that some codes contain repeated characters throughout their entire length, making it impossible to identify a suitable character.
+
+Given a product identification code, determine the first character eligible for the special identification system and its original position.
+
+Input Format
+
+A single string S containing lowercase English letters.
+
+Output Format
+
+Print the first non-repeating character and its zero-based index, separated by a space.
+
+If no such character exists, print -1.
+
+Sample Input 1:
+
+leetcode
+
+Sample Output 1:
+
+l 0
+
+Sample Input 2:
+
+aabbcddee
+
+Sample Output 2:
+
+c 4
+
+Sample Input 3:
+
+aabbcc
+
+Sample Output 3:
+
+-1
+
+Sample Input 4:
+
+swiss
+
+Sample Output 4:
+
+w 1
+
+Constraints
+
+1 ≤ S.length() ≤ 10⁵
+
+S contains lowercase English letters only.
+
+The first qualifying character must be selected.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(1).
+
+
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1=sc.nextLine();
+        int freq[]=new int[26];
+        for(int i=0;i<s1.length();i++){
+          char ch=s1.charAt(i);
+          freq[ch-'a']++;
+        }
+        int found=0;
+        for(int i=0;i<s1.length();i++){
+          char ch=s1.charAt(i);
+          if(freq[ch-'a']==1){
+            System.out.print(ch+" ");
+            System.out.println(i);
+            found=1;
+            break;
+          }
+        }
+        if(found==0)
+        System.out.println(-1);
+    }
+}
+
+-------------------------------------------------------
