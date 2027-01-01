@@ -1,0 +1,191 @@
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int row = sc.nextInt();
+      for(int i=1;i<=row;i++){
+        for(int j=1;j<=row;j++){
+          int top=i;
+          int left=j;
+          int bot=row-i+1;
+          int right=row-j+1;
+          int min = Math.min(Math.min(top,bot),Math.min(left,right));
+          System.out.print(min);
+        }
+        System.out.println();
+      }
+    }
+}
+
+
+---------------------------------------------------------Spiral Pattern---------------------------------
+
+Program:
+
+public class GFG {
+    public static void printSpiral(int size)
+    {
+        int row = 0, col = 0;
+        int boundary = size - 1;
+        int sizeLeft = size - 1;
+        int flag = 1;
+        char move = 'r';
+        int matrix[][] = new int[size][size];
+        for (int i = 1; i < size * size + 1; i++) {
+            matrix[row][col] = i;
+            switch (move) {
+            case 'r':
+                col += 1;
+                break;
+            case 'l':
+                col -= 1;
+                break;
+            case 'u':
+                row -= 1;
+                break;
+            case 'd':
+                row += 1;
+                break;
+            }
+            if (i == boundary) {
+                boundary += sizeLeft;
+                if (flag != 2) {
+                    flag = 2;
+                }
+                else {
+                    flag = 1;
+                    sizeLeft -= 1;
+                }
+                switch (move) {
+                case 'r':
+                    move = 'd';
+                    break;
+                case 'd':
+                    move = 'l';
+                    break;
+                case 'l':
+                    move = 'u';
+                    break;
+                case 'u':
+                    move = 'r';
+                    break;
+                }
+            }
+        }
+        for (row = 0; row < size; row++) {
+            for (col = 0; col < size; col++) {
+                int n = matrix[row][col];
+                System.out.print((n < 10)? (n + "  "): (n + " "));
+            }
+            System.out.println();
+        }
+    }
+    public static void main(String[] args)
+    {
+        int size = 5;
+        printSpiral(size);
+    }
+}
+
+
+------------------------------------------------------------------------------------Reverse Number----------------
+
+Program 1:
+
+import java.util.*;
+public class main {
+    public static void main(String[] args)
+    {
+        int rev=0;
+        Scanner sc = new Scanner(System.in);
+        int r = sc.nextInt();
+        while(r>0){
+        int d=r%10;
+        rev = rev*10+d;
+        r=r/10;
+        }
+        System.out.println(rev);
+    }
+}
+
+
+Program 2:
+
+import java.util.*;
+public class main {
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int b=0;
+        int a = sc.nextInt();
+        for(int i=2;i<=Math.sqrt(a);i++){
+          if(a%i==0){
+            b++;
+          }
+        }
+        if(b==0)
+        System.out.println("Prime");
+        else
+        System.out.println("Not prime");
+    }
+}
+
+
+Program 3:
+
+import java.util.*;
+public class main {
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int b=0;
+        int a = sc.nextInt();
+        System.out.print("Divisor: ");
+        for(int i=2;i<=a;i++){
+          if(a%i==0){
+            b++;
+            System.out.print(i+" ");
+          }
+        }
+        System.out.println();
+        if(b==1)
+        System.out.println("Prime");
+        else
+        System.out.println("Not prime");
+    }
+}
+
+
+
+
+---------------------------------------------------------------------------Adam's Number(With return with argument)------------------------------
+
+Program:
+
+import java.util.*;
+public class main {
+  public static int reverse(int num){
+  int d=0,rev=0;
+  while(num>0){
+    d = num%10;
+    rev = rev*10+d;
+    num = num/10;
+  }
+  return rev;
+}
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int a_rev = reverse(a);
+        int a2 = a*a;
+        int a_rev2 = a_rev*a_rev;
+        int a2_rev = reverse(a_rev2);
+        if(a2==a2_rev)
+        System.out.println("It's an Adam's Numbers");
+        else
+        System.out.println("It's not an Adam's Number");
+    }
+}
