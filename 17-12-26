@@ -1,0 +1,127 @@
+Program: (Brute Force Method) (1st Approch)
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n = sc.nextInt();
+      int arr[] = new int[n];
+      int sum=0,lmax=0,rmax=0,min=0;
+      for(int i=0;i<n;i++){
+      arr[i]=sc.nextInt();
+      }
+      for(int i=1;i<n-1;i++){
+        lmax=arr[i-1];
+        rmax=arr[i+1];
+        for(int j=i-1;j>=0;j--){
+          if(arr[j]>lmax)
+          lmax=arr[j];
+        }
+        for(int j=i+1;j<n;j++){
+          if(arr[j]>rmax)
+          rmax=arr[j];
+      }
+      min = Math.min(lmax,rmax);
+      if((min-arr[i])>0){
+      sum=sum+(min-arr[i]);
+      System.out.println(min-arr[i]);
+      }
+    }
+    System.out.println(sum);
+}
+}
+
+Time Complexity -> O(n^2)
+
+
+Program: (Dynamic Method) (2nd Approach)
+
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n = sc.nextInt();
+      int sum=0;
+      int larr[]=new int[n];
+      int arr[]=new int[n];
+      int rarr[]=new int[n];
+      for(int i=0;i<n;i++){
+        arr[i]=sc.nextInt();
+        larr[i]=0;
+        rarr[i]=0;
+      }
+      larr[0]=arr[0];
+      for(int i=0;i<n-1;i++){
+        if(larr[i]<arr[i+1])
+        larr[i+1]=arr[i+1];
+        else
+        larr[i+1]=larr[i];
+      }
+      rarr[n-1]=arr[n-1];
+      for(int i=n-1;i>0;i--){
+        if(rarr[i]<arr[i-1])
+        rarr[i-1]=arr[i-1];
+        else
+        rarr[i-1]=rarr[i];
+      }
+      for(int i=0;i<n;i++){
+        int min=Math.min(larr[i],rarr[i]);
+        sum=sum+(min-arr[i]);
+      }
+      System.out.println(sum);
+    }
+}
+
+
+Time Complexity -> O(n)
+
+
+Program: (LeetCode - 42) (Best Solution)
+
+class Solution {
+    public int trap(int[] height) {
+        int l = 0, r = height.length - 1;
+        int leftMax = 0, rightMax = 0, result = 0;
+        while (l < r) {
+            if (height[l] < height[r]) {
+                if (height[l] >= leftMax) leftMax = height[l];
+                else result += leftMax - height[l];
+                l++;
+            } else {
+                if (height[r] >= rightMax) rightMax = height[r];
+                else result += rightMax - height[r];
+                r--;
+            }
+        }
+        return result;
+    }
+}
+
+
+-------------------------------------------------------
+
+
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for (int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int i=0,j=0;
+        while(j<n){
+          if(arr[j]!=0){
+            int t=arr[i];
+            arr[i]=arr[j];
+            arr[j]=t;
+            i++;
+          }
+          j++;
+        }
+        System.out.println(Arrays.toString(arr));
+    }
+}
