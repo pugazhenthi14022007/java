@@ -1,0 +1,516 @@
+The Museum's Missing Artifact
+
+Problem Statement
+
+An international museum managed by Dr. Elizabeth receives a collection of historical artifacts numbered consecutively from 1 to N. During transportation, exactly one artifact disappears from the collection.
+
+The remaining artifacts arrive in an unordered arrangement, making it difficult for the museum assistant, Naveen, to identify the missing artifact by manually examining the identification numbers.
+
+The museum director confirms that none of the remaining identification numbers are duplicated and every number belongs to the original collection.
+
+Given the original collection size and the identification numbers of the received artifacts, help Naveen identify the missing artifact.
+
+Input Format
+
+The first line contains N, the original number of artifacts.
+
+The second line contains N − 1 distinct identification numbers.
+
+Output Format
+
+Print the missing artifact identification number.
+
+Sample Input 1:
+5
+1 2 4 5
+
+Sample Output 1:
+3
+
+Sample Input 2:
+6
+6 1 2 3 4
+
+Sample Output 2:
+5
+
+Sample Input 3:
+4
+2 3 4
+
+Sample Output 3:
+1
+
+
+
+Program: (My Program)
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      int n = sc.nextInt();
+      int arr1[]=new int[n];
+      int sum=0,arr2=0,m=0;
+      for(int i=0;i<n-1;i++){
+        arr1[i]=sc.nextInt();
+        sum+=arr1[i];
+      }
+      arr2=(n*(n+1))/2;
+      m=arr2-sum;
+      System.out.println(m);
+    }
+}
+
+
+Program: (Leetcode Version)
+
+class Solution {
+    public int missingNumber(int[] nums) {
+        int xor = nums.length;         
+        for (int i = 0; i < nums.length; i++) {
+            xor ^= i ^ nums[i];         
+        }
+        return xor;                    
+    }
+}
+
+--------------------------------------------------------------------------
+
+The Secret Voting Investigation
+
+Problem Statement
+
+During a university election, students cast their votes electronically using unique candidate identification numbers. The election officer, Mr. Joseph, introduces a special recognition award for any candidate receiving strictly more than half of the total votes.
+
+His assistant, Priyanka, receives the voting records in the order in which the votes were submitted. A candidate receiving the highest number of votes does not necessarily qualify for the award unless the candidate satisfies the required majority condition.
+
+Given the recorded votes, determine the candidate eligible for the special recognition award. If no candidate satisfies the condition, display No Majority.
+
+Input Format
+
+The first line contains N, the number of votes.
+
+The second line contains N candidate identification numbers.
+
+Output Format
+
+Print the identification number of the qualifying candidate or No Majority.
+
+Sample Input 1:
+5
+1 2 1 1 3
+
+Sample Output 1:
+1
+
+Sample Input 2:
+6
+2 2 3 2 4 2
+
+Sample Output 2:
+2
+
+Sample Input 3:
+4
+1 2 3 4
+
+Sample Output 3:
+No Majority
+
+
+Program:
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for (int i = 0; i < n; i++) 
+         arr[i] = sc.nextInt();
+        int max=0;
+        for(int i=0;i<n;i++){
+          if(arr[i]>max)
+          max=arr[i];
+        }
+        int freq[]=new int[max+1];
+        for(int i=0;i<n;i++)
+        freq[arr[i]]++;
+        int fm=0,mc=0,mi=0;
+        for(int i=0;i<max+1;i++){
+        if(fm<freq[i]){
+        fm=freq[i];
+        mi=i;
+        }
+        if(fm==freq[i])
+        mc++;
+        }
+        if(mc>1 && freq[mi]>n/2)
+          System.out.println(mi);
+        else
+          System.out.println("No Majority");
+    }
+}
+
+
+------------------------------------------------------------2D Array Program (Adding Diagnol numbers)------------------
+
+Program:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int sumup=0,sumdown=0;
+        int row=sc.nextInt();
+        int col=sc.nextInt();
+        int arr[][]=new int[row][col];
+        for(int i=0;i<row;i++){
+          for(int j=0;j<col;j++){
+            arr[i][j]=sc.nextInt();
+          }
+        }
+        for(int i=0;i<row;i++){
+          for(int j=0;j<col;j++){
+            if(i!=j){
+              if(j>i)
+              sumup=sumup+arr[i][j];
+              else
+              sumdown=sumdown+arr[i][j];
+            }
+          }
+        }
+        System.out.println(sumup);
+        System.out.println(sumdown);
+    }
+}
+
+
+-----------------------------------------------------------------------
+
+The Museum's Rotating Display
+
+Concepts: Matrix transpose and index manipulation.
+
+Problem Statement
+
+An international museum managed by Alexander maintains a rectangular digital display containing several historical artifact identification numbers.
+
+During a renovation, the museum purchases a new display system that organizes information vertically instead of horizontally. The technical assistant, Divya, must transfer the existing information into the new system without losing or modifying any identification numbers.
+
+Every horizontal sequence in the original display must become a vertical sequence in the new display, maintaining its original order.
+
+Given the existing display arrangement, help Divya generate the required arrangement for the new system.
+
+Input Format
+
+The first line contains two integers R and C representing the number of rows and columns.
+
+The next R lines contain C space-separated integers.
+
+Output Format
+
+Print the modified arrangement containing C rows and R columns.
+
+Sample Input 1:
+
+2 3
+1 2 3
+4 5 6
+
+Sample Output 1:
+
+1 4
+2 5
+3 6
+
+Sample Input 2:
+
+3 2
+10 20
+30 40
+50 60
+
+Sample Output 2:
+
+10 30 50
+20 40 60
+
+Sample Input 3:
+
+2 2
+1 2
+3 4
+
+Sample Output 3:
+
+1 3
+2 4
+
+Constraints
+
+1 ≤ R, C ≤ 500
+
+−10⁹ ≤ arr[i][j] ≤ 10⁹
+
+All elements must be preserved.
+
+Expected time complexity: O(R × C).
+
+
+Program: (My Method)
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int row=sc.nextInt();
+        int col=sc.nextInt();
+        int arr[][]=new int[row][col];
+        for(int i=0;i<row;i++){
+          for(int j=0;j<col;j++){
+            arr[i][j]=sc.nextInt();
+          }
+        }
+        for(int i=0;i<col;i++){
+          for(int j=0;j<row;j++){
+            System.out.print(arr[j][i]+" ");
+          }
+          System.out.println();
+        }
+    }
+}
+
+
+----------------------------------------------------------------
+
+The Ocean Exploration Mission (Number of Islands)
+
+Concepts: 2D array traversal, DFS, BFS, recursion and connected components.
+
+Problem Statement
+
+A marine research organization sends a team of explorers consisting of Dr. Anderson, Nivetha, and Christopher to investigate an unexplored region of the Pacific Ocean.
+
+Using satellite technology, the researchers generate a rectangular geographical map of the region. Every position in the map is represented by one of two values:
+
+The value 1 represents a portion of land, while the value 0 represents a portion of water.
+
+During their investigation, the researchers discover that several neighboring land portions belong to the same geographical region. Two land portions are considered connected if they share a common horizontal or vertical boundary.
+
+Land portions that touch only at their corners are not considered connected.
+
+The research organization wants to determine how many independent land regions exist in the geographical map. Every connected group of land portions must be counted as a single island, regardless of its size or shape.
+
+Write a Java program to help the researchers determine the total number of independent islands present in the given map.
+
+Island identification visualizer
+
+Map 1Map 2Map 3Map 4
+
+Number of islands3
+
+Water
+
+Island 1
+
+4 land cells
+
+Island 2
+
+1 land cells
+
+Island 3
+
+2 land cells
+
+Each differently colored region represents a separate island. Diagonal connections are not considered.
+
+Input Format
+
+The first line contains two integers R and C representing the number of rows and columns in the geographical map.
+
+The next R lines contain C space-separated integers consisting of only 0 and 1.
+
+Output Format
+
+Print a single integer representing the total number of independent islands.
+
+Sample Input 1:
+
+4 5
+
+1 1 0 0 0
+
+1 1 0 0 0
+
+0 0 1 0 0
+
+0 0 0 1 1
+
+Sample Output 1:
+
+3
+
+Sample Input 2:
+
+3 3
+
+1 0 1
+
+0 1 0
+
+1 0 1
+
+Sample Output 2:
+
+5
+
+Sample Input 3:
+
+3 3
+
+1 1 1
+
+1 0 1
+
+1 1 1
+
+Sample Output 3:
+
+1
+
+
+Program:
+
+import java.util.*;
+public class Main {
+  static int row,col;
+  public static void process(int arr[][],int i,int j){
+    if(i<0 || j<0 || i>=row || j>=col || arr[i][j]==0){
+      return;
+    }
+    arr[i][j]=0;
+    process(arr,i+1,j);
+    process(arr,i+1,j+1);
+    process(arr,i+1,j-1);
+    process(arr,i-1,j);
+    process(arr,i+1,j+1);
+    process(arr,i+1,j-1);
+    process(arr,i,j+1);
+    process(arr,i+1,j+1);
+    process(arr,i-1,j+1);
+    process(arr,i,j-1);
+    process(arr,i+1,j+1);
+    process(arr,i-1,j+1);
+  }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int count=0;
+        row=sc.nextInt();
+        col=sc.nextInt();
+        int arr[][]=new int[row][col];
+        for(int i=0;i<row;i++){
+          for(int j=0;j<col;j++){
+            arr[i][j]=sc.nextInt();
+          }
+        }
+        for(int i=0;i<row;i++){
+          for(int j=0;j<col;j++){
+           if(arr[i][j]==1){
+            count++;
+            process(arr,i,j);
+           }
+          }
+        }
+        System.out.println(count);
+    }
+}
+
+----------------------------------------------------------------- Rotting Oranges (Leetcode - 994)-------------------------------
+
+You are given an m x n grid where each cell can have one of three values:
+
+0 representing an empty cell,
+1 representing a fresh orange, or
+2 representing a rotten orange.
+Every minute, any fresh orange that is 4-directionally adjacent to a rotten orange becomes rotten.
+
+Return the minimum number of minutes that must elapse until no cell has a fresh orange. If this is impossible, return -1.
+
+ 
+
+Example 1:
+
+
+Input: grid = [[2,1,1],[1,1,0],[0,1,1]]
+Output: 4
+Example 2:
+
+Input: grid = [[2,1,1],[0,1,1],[1,0,1]]
+Output: -1
+Explanation: The orange in the bottom left corner (row 2, column 0) is never rotten, because rotting only happens 4-directionally.
+Example 3:
+
+Input: grid = [[0,2]]
+Output: 0
+Explanation: Since there are already no fresh oranges at minute 0, the answer is just 0.
+ 
+
+Constraints:
+
+m == grid.length
+n == grid[i].length
+1 <= m, n <= 10
+grid[i][j] is 0, 1, or 2.
+
+
+Program:
+
+import java.util.*;
+class Solution {
+    public int orangesRotting(int[][] grid) {
+        int rows = grid.length;
+        int cols = grid[0].length;
+        Queue<int[]> queue = new LinkedList<>();
+        int freshCount = 0;
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (grid[r][c] == 2) {
+                    queue.offer(new int[]{r, c});
+                } else if (grid[r][c] == 1) {
+                    freshCount++;
+                }
+            }
+        }
+      if (freshCount == 0) {
+      return 0;
+        }
+        int minutes = 0;
+        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        while (!queue.isEmpty() && freshCount > 0) {
+            int size = queue.size();
+            minutes++;
+            for (int i = 0; i < size; i++) {
+                int[] curr = queue.poll();
+                int r = curr[0];
+                int c = curr[1];
+                for (int[] dir : directions) {
+                    int nr = r + dir[0];
+                    int nc = c + dir[1];
+                    if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] == 1) {
+                        grid[nr][nc] = 2;
+                        freshCount--;
+                        queue.offer(new int[]{nr, nc});
+                    }
+                }
+            }
+        }
+
+        return freshCount == 0 ? minutes : -1;
+    }
+}
+  
